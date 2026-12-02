@@ -114,6 +114,23 @@ footer{padding:28px 0 90px;color:var(--sub);font-size:13px}
   body{background:#fff}
 }
 </style>
+<style id="tbt-compact">
+.totalbar .wrap{gap:4px 14px;padding-top:6px;padding-bottom:6px}
+.totalbar .t{font-size:11px}
+.totalbar .t b{font-size:15px}
+.totalbar .t.big b{font-size:17px}
+.totalbar .btn{padding:6px 10px;font-size:12.5px}
+@media (max-width:600px){
+ .totalbar .wrap{flex-wrap:nowrap;gap:10px;padding:5px 10px}
+ .totalbar .t:not(.big):not(:nth-child(5)){display:none}
+ .totalbar .t{font-size:10.5px;white-space:nowrap}
+ .totalbar .t b{font-size:14px}
+ .totalbar .t.big b{font-size:16px}
+ .totalbar .acts{flex-wrap:nowrap;gap:4px}
+ .totalbar #b-print{display:none}
+ .totalbar .btn{padding:6px 9px;font-size:12px;white-space:nowrap}
+}
+</style>
 </head>
 <body>
 
