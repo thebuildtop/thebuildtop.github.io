@@ -1,35 +1,1017 @@
-<!doctype html>
-<html lang="ko">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>더빌드탑 주방 설계</title>
-<meta name="robots" content="noindex">
-<meta property="og:type" content="website">
+<!doctype html><html lang="ko"><head><meta charset=utf8><title>더빌드탑 · 주방 설계</title>
+<meta name="description" content="고객님 주방 설계를 3D로 확인해 보세요. 더빌드탑 상담 010-5467-9349">
+<meta name="author" content="더빌드탑">
+<meta name="application-name" content="더빌드탑">
 <meta property="og:site_name" content="더빌드탑">
-<meta property="og:title" content="더빌드탑 주방 설계">
-<meta property="og:description" content="고객님 주방 설계를 3D로 확인해 보세요. 상담 010-5467-9349">
+<meta property="og:title" content="더빌드탑 · 주방 설계">
+<meta property="og:description" content="고객님 주방 설계를 3D로 확인해 보세요. 더빌드탑 상담 010-5467-9349">
+<meta property="og:type" content="website">
 <meta property="og:image" content="https://thebuildtop.github.io/tbt-og.png">
-<meta property="og:image:width" content="800">
-<meta property="og:image:height" content="420">
 <meta property="og:url" content="https://thebuildtop.github.io/go.html">
+<link rel="icon" href="https://thebuildtop.github.io/tbt-logo.png">
+<link rel="apple-touch-icon" href="https://thebuildtop.github.io/tbt-logo.png"><meta name="robots" content="noindex"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style></head><body><!--TBT-START-->
+<title>더빌드탑 가구 설계</title>
 <style>
-body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:#F6F2EB;color:#1F1E1C;font-family:'Noto Sans KR','Malgun Gothic','Apple SD Gothic Neo',sans-serif;padding:16px;box-sizing:border-box;text-align:center}
-img{width:180px;height:auto}
-a{display:inline-block;padding:12px 22px;background:#C9A468;color:#1F1E1C;border-radius:6px;font-weight:700;text-decoration:none}
-p{margin:0;color:#6B655C}
+:root{--bg:#F4F1EB;--panel:#FFFFFF;--ink:#1F1E1C;--sub:#6B655C;--line:#E2DCD1;--brass:#B08A4E;--brass2:#C9A468;--dark:#1F1E1C;--warn:#B3412E}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:'Noto Sans KR','Malgun Gothic','Apple SD Gothic Neo',sans-serif;font-size:14px}
+button,input,select{font:inherit}
+header{background:var(--dark);color:#F6F2EB;display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding-block:10px}
+header .logo{font-weight:800;font-size:18px;letter-spacing:.02em}
+header .logo span{color:var(--brass2);font-weight:600;font-size:13px;margin-left:8px}
+header .acts{margin-left:auto;display:flex;flex-wrap:wrap;gap:6px}
+.btn{border:1px solid var(--line);background:#fff;color:var(--ink);padding:7px 12px;border-radius:6px;cursor:pointer;white-space:nowrap}
+.btn:hover{border-color:var(--brass)}
+header .btn{background:#2C2A27;color:#F6F2EB;border-color:#4A463F}
+header .btn.kakao{background:#FEE500;border-color:#FEE500;color:#191919;font-weight:800}
+header .btn.main{background:var(--brass);border-color:var(--brass);color:#1F1E1C;font-weight:700}
+.wrap{display:grid;grid-template-columns:minmax(300px,430px) minmax(0,1fr);gap:14px;padding-block:14px;align-items:start}
+.wrap>div{min-width:0}
+@media(max-width:900px){.wrap{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px;margin-bottom:12px}
+.card h3{margin:0 0 10px;font-size:15px;display:flex;align-items:center;gap:8px}
+.card h3 small{color:var(--sub);font-weight:400}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.grid.g2{grid-template-columns:repeat(2,1fr)}
+label.f{display:flex;flex-direction:column;gap:3px;font-size:12px;color:var(--sub)}
+label.f input,label.f select{border:1px solid var(--line);border-radius:6px;padding:6px 8px;color:var(--ink);background:#fff;min-width:0;width:100%}
+label.chk{display:flex;align-items:center;gap:6px;font-size:13px}
+.cab{border:1px solid var(--line);border-radius:8px;padding:10px;margin-bottom:10px;background:#FBFAF7}
+.cab .hd{display:flex;gap:6px;align-items:center;margin-bottom:8px}
+.cab .hd input{flex:1;font-weight:700;border:1px solid transparent;background:transparent;padding:4px 6px;border-radius:6px;min-width:0}
+.cab .hd input:focus{border-color:var(--line);background:#fff}
+.cab .no{background:var(--dark);color:var(--brass2);border-radius:4px;padding:2px 7px;font-size:12px;font-weight:700}
+.mini{padding:4px 8px;font-size:12px}
+.addrow{display:flex;flex-wrap:wrap;gap:6px}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-bottom:12px;flex-wrap:wrap}
+.tabs button{border:none;background:none;padding:9px 14px;cursor:pointer;color:var(--sub);border-bottom:3px solid transparent;font-weight:600}
+.tabs button.on{color:var(--ink);border-color:var(--brass)}
+.stats{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px 12px;min-width:110px}
+.stat b{display:block;font-size:20px}
+.stat span{font-size:12px;color:var(--sub)}
+#cv{width:100%;height:560px;display:block;background:linear-gradient(#FBFAF7,#ECE7DE);border-radius:8px;touch-action:none;cursor:grab}
+.vbar{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.tblw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;white-space:nowrap}
+th{background:#F2EEE6;font-weight:700;position:sticky;top:0}
+td.n,th.n{text-align:right}
+tr.grp td{background:#FBF8F2;font-weight:700;color:var(--brass)}
+.sheet{margin-bottom:18px}
+.sheet h4{margin:0 0 6px;font-size:14px}
+.sheet svg{width:100%;height:auto;background:#fff;border:1px solid var(--line);border-radius:6px}
+.warn{color:var(--warn);font-size:13px;margin:6px 0}
+.hint{color:var(--sub);font-size:12px;line-height:1.6}
+#print{display:none}
+:root{color-scheme:light}
+[hidden]{display:none!important}
+@media(max-width:900px){.wrap>div:last-child{order:-1}}
+@media(max-width:600px){#cv{height:380px}}
+header,.wrap,.sharebar,.banner{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.sharebar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding-block:10px;background:#2A2825;color:#E9E2D6;border-top:1px solid #3A3631}
+.sharebar select{border:1px solid #4A463F;background:#1F1E1C;color:#F6F2EB;border-radius:6px;padding:6px 8px;max-width:220px}
+.sharebar .lab{font-size:13px;color:#C9A468;font-weight:700}
+.sharebar .btn{background:#2C2A27;color:#F6F2EB;border-color:#4A463F}
+.sharebar .btn.go{background:#C9A468;border-color:#C9A468;color:#1F1E1C;font-weight:800}
+.sharebar .btn.go[disabled]{opacity:.45;cursor:default}
+#shareStatus{font-size:12px;color:#B9B2A6}
+#shareStatus b{color:#F0C36A}
+.sendcard textarea{width:100%;min-height:90px;border:1px solid var(--line);border-radius:6px;padding:8px 10px;font:inherit;resize:vertical}
+.contact{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px;font-size:13px;color:var(--sub)}
+.contact b{color:var(--ink);user-select:all;font-size:15px}
+#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:#1F1E1C;color:#F6F2EB;padding:10px 16px;border-radius:8px;font-size:13px;z-index:20;max-width:90vw}
+body.cust .fac,body.cust .own{display:none!important}
+header .logo{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.lchip{background:#F6F2EB;border-radius:6px;padding:3px 8px;display:inline-flex}
+.lchip img{height:34px;width:auto;display:block}
+.ltxt{font-weight:800;font-size:17px;color:#F6F2EB}
+#noAccess .lchip{margin-bottom:10px}
+body.booting .wrap,body.booting .sharebar>*:not(#shareStatus){visibility:hidden}
+body.noaccess .wrap,body.noaccess .sharebar,body.noaccess header .acts{display:none!important}
+.grow{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px;padding:8px 0;border-bottom:1px solid var(--line)}
+.gname{min-width:0;font-size:13px;color:var(--sub)}.gname b{color:var(--ink)}.gname .warn{color:var(--warn)}
+.gacts{display:flex;gap:6px}
+#linkBox,#telBox{width:100%;margin-top:8px}
+body:not(.cust) .custonly{display:none!important}
+.btn:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid #C9A468;outline-offset:2px}
+@media print{
+  @page{size:A4 landscape;margin:10mm}
+  body{background:#fff}
+  header,.wrap{display:none!important}
+  #print{display:block}
+  .pg{page-break-after:always;font-size:11px}
+  .pg:last-child{page-break-after:auto}
+  .pg h1{font-size:20px;margin:0 0 4px}
+  .pg h2{font-size:15px;margin:0 0 8px;border-bottom:2px solid #1F1E1C;padding-bottom:4px;display:flex;justify-content:space-between}
+  .pg table{font-size:10px}
+  .pg th,.pg td{padding:3px 5px}
+  .pg th{position:static}
+  .pg svg{width:100%;max-height:165mm;border:1px solid #999}
+  .tb{display:flex;justify-content:space-between;border:1px solid #1F1E1C;padding:6px 10px;margin-bottom:8px}
+}
 </style>
-</head>
-<body>
-<img src="tbt-logo.png" alt="THE BUILD TOP">
-<p>주방 설계 화면으로 이동합니다…</p>
-<a id="go" href="https://claude.ai/artifact/Uo2oompzWrfuEhGnW6wVAH">설계 바로 보기</a>
-<p style="font-size:13px">상담 010-5467-9349</p>
+<header>
+  <div class="logo"><span class="lchip"><img src="data:image/png;base64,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" alt="THE BUILD TOP"></span><span class="ltxt">주방 설계</span><span class="fac">설계 · 부재 리스트 · 원장 재단도</span><span class="custonly">고객님과 함께 보는 주방 설계</span></div>
+  <div class="acts">
+    <button class="btn main own" onclick="exportXLSX()">엑셀 저장</button>
+    <button class="btn main" onclick="exportPDF()">PDF 저장</button>
+    <button class="btn main own" onclick="exportDAE()">스케치업 파일(.dae)</button>
+    <button class="btn own" onclick="saveProject()">프로젝트 파일 저장</button>
+    <button class="btn own" onclick="document.getElementById('fload').click()">파일 불러오기</button>
+    <input type="file" id="fload" accept=".json" hidden="" onchange="loadProject(this)">
+  </div>
+</header>
+<div class="sharebar">
+  <span class="lab">현장</span>
+  <select id="projSel" class="own" aria-label="현장 선택"></select>
+  <b id="projName" class="custonly" style="color:#F6F2EB"></b>
+  <button class="btn go own" id="btnSave" disabled="">저장</button>
+  <button class="btn own" id="btnNewProj">+ 새 현장</button>
+  <button class="btn own" id="btnDelProj">현장 삭제</button>
+  <button class="btn own" id="btnMode">고객 화면 미리보기</button>
+  <button class="btn custonly" id="btnModeBack" hidden="">대표 화면으로</button>
+  <button class="btn" id="btnRevert" hidden="">원래 설계로 되돌리기</button>
+  <span id="shareStatus"></span>
+</div>
+
+<div class="wrap">
+  <div>
+    <div class="card">
+      <h3>현장 정보</h3>
+      <div class="grid g2">
+        <label class="f">현장명<input data-p="name"></label>
+        <label class="f">고객명<input data-p="client"></label>
+        <label class="f">작성일<input type="date" data-p="date"></label>
+        <label class="f">메모<input data-p="memo"></label>
+      </div>
+    </div>
+    <div class="card fac">
+      <h3>자재 · 재단 설정 <small>(mm)</small></h3>
+      <div class="grid">
+        <label class="f">몸통 두께<input type="number" data-s="tb"></label>
+        <label class="f">문 두께<input type="number" data-s="td"></label>
+        <label class="f">뒷판 두께<input type="number" data-s="tk"></label>
+        <label class="f">원장 길이<input type="number" data-s="sheetL"></label>
+        <label class="f">원장 폭<input type="number" data-s="sheetW"></label>
+        <label class="f">톱날 두께<input type="number" data-s="kerf"></label>
+        <label class="f">원장 테두리 여유<input type="number" data-s="trim"></label>
+        <label class="f">문 틈(간격)<input type="number" data-s="gap"></label>
+        <label class="f">서랍 앞판 높이<input type="number" data-s="drawerH"></label>
+      </div>
+      <div class="grid" style="margin-top:8px;grid-template-columns:1fr">
+        <label class="f">몸통 자재명<input data-m="body"></label>
+        <label class="f">문 · 서랍앞판 자재명<input data-m="door"></label>
+        <label class="f">뒷판 · 서랍바닥 자재명<input data-m="back"></label>
+      </div>
+      <label class="chk" style="margin-top:8px"><input type="checkbox" data-s="grain"> 나뭇결 방향 고정 (측판 · 문은 회전하지 않고 배치)</label>
+    </div>
+    <div class="card">
+      <h3>주방 브랜드 · 도어 마감 <small>(견적·도면 표기)</small></h3>
+      <div class="grid g2">
+        <label class="f">주방가구 브랜드<input list="dlBrand" data-b="name" placeholder="목록에서 고르거나 직접 입력"></label>
+        <label class="f">시리즈 · 라인<input list="dlSeries" data-b="series" placeholder="예: 유로, 키친바흐"></label>
+        <label class="f">도어 마감<select data-b="finish"></select></label>
+        <label class="f">몸통 자재 등급<select data-b="grade"><option>SE0</option><option>E0</option><option>E1</option></select></label>
+      </div>
+      <datalist id="dlBrand"></datalist><datalist id="dlSeries"></datalist><datalist id="dlSink"></datalist>
+      <p class="hint">브랜드·시리즈는 도면과 엑셀·PDF에 표기됩니다. 도어 마감을 바꾸면 "문 · 서랍앞판 자재명"이 같이 바뀝니다. 실제 시리즈·마감 가능 여부는 각 브랜드 대리점 카탈로그로 확인해 주세요.</p>
+    </div>
+    <div class="card">
+      <h3>가구 목록 <small id="cabCount"></small></h3>
+      <div id="cabs"></div>
+      <div class="hint" style="margin-bottom:6px">가구 추가:</div>
+      <div class="addrow" id="addrow"></div>
+      <p class="hint">폭·높이·깊이는 몸통 크기(문 두께 제외)입니다. 설치높이는 바닥에서 가구 밑면까지입니다. 하부장 계열은 왼쪽부터, 상부장·후드장은 따로 왼쪽부터 붙여서 배치됩니다. 키큰장·냉장고장처럼 높은 가구는 위·아래 줄을 함께 차지합니다. "띄움"으로 앞 가구와 간격을 줄 수 있습니다. 회색·검은색 가전(인덕션·후드·냉장고·식기세척기)은 위치 확인용이며 재단 목록에는 들어가지 않습니다.</p>
+    </div>
+  </div>
+
+  <div>
+    <div class="stats" id="stats"></div>
+    <div class="card">
+      <div class="tabs" id="tabs">
+        <button data-t="v3d" class="on">3D 미리보기</button>
+        <button data-t="vlist" class="fac">부재 리스트</button>
+        <button data-t="vnest" class="fac">원장 재단도</button>
+      </div>
+      <div id="v3d">
+        <div class="vbar">
+          <button class="btn mini" onclick="setView(-0.6,0.45)">입체</button>
+          <button class="btn mini" onclick="setView(0,0.05)">정면</button>
+          <button class="btn mini" onclick="setView(-1.5,0.1)">측면</button>
+          <button class="btn mini" onclick="setView(-0.3,1.2)">위에서</button>
+          <button class="btn mini" onclick="zoom(1.2)">확대 +</button>
+          <button class="btn mini" onclick="zoom(1/1.2)">축소 −</button>
+          <button class="btn mini" id="btnDoors" onclick="setDoors(OPEN_GOAL&lt;1)" style="background:#C9A468;border-color:#C9A468;font-weight:700">문 열기</button>
+          <label class="chk"><input type="checkbox" id="hideDoor" onchange="draw3D()"> 문 숨기기</label>
+        </div>
+        <canvas id="cv"></canvas>
+        <p class="hint">마우스로 끌면 회전, Shift+끌기(또는 오른쪽 버튼)는 이동, 휠은 확대/축소입니다. 휴대폰은 한 손가락으로 회전합니다.</p>
+      </div>
+      <div id="vlist" hidden=""><div class="tblw" id="listTbl"></div></div>
+      <div id="vnest" hidden=""><div id="nestOut"></div></div>
+    </div>
+    <div class="card sendcard custonly">
+      <h3>대표님께 보내기</h3>
+      <p class="hint">치수·브랜드·씽크볼을 바꿔 보신 뒤 아래 버튼을 누르면 바꾼 내용과 설계 코드가 복사됩니다. 카톡 대화창에 붙여 넣어 보내 주시면 대표님이 같은 화면으로 열어 봅니다. 고친 내용은 이 기기에만 저장됩니다.</p>
+      <button class="btn main" type="button" id="btnSend" style="background:#C9A468;border-color:#C9A468;font-weight:800">바꾼 내용 복사하기</button>
+      <textarea id="copyBox" hidden="" readonly="" aria-label="복사할 내용"></textarea>
+      <div class="contact">상담 전화 <b>010-5467-9349</b> <button class="btn mini" type="button" id="btnTel">번호 복사</button></div>
+    </div>
+    <div class="card sendcard own">
+      <h3>고객 링크 <small>고객님마다 따로 만들고, 필요 없으면 끊습니다</small></h3>
+      <div style="display:flex;gap:6px;flex-wrap:wrap"><input id="grantLabel" maxlength="30" placeholder="고객 이름 (예: 해운대 김OO님)" aria-label="고객 이름" style="flex:1;min-width:0;border:1px solid var(--line);border-radius:6px;padding:8px 10px;font:inherit"><button class="btn main" type="button" id="btnGrant">고객 링크 만들기</button></div>
+      <div id="grantList" style="margin-top:10px"></div>
+      <label class="chk" style="margin-top:8px"><input type="checkbox" id="useHome"> 홈페이지 주소(thebuildtop.github.io)로 링크 보내기 <small class="hint">— go.html을 홈페이지에 올린 뒤 켜 주세요</small></label>
+      <textarea id="linkBox" hidden="" readonly="" aria-label="링크"></textarea>
+      <p class="hint">링크를 받은 분만 로그인 없이 이 현장 설계를 볼 수 있습니다. "링크 끊기"를 누르면 그 링크는 바로 쓸 수 없게 됩니다. 페이지 공유 설정은 "링크가 있는 누구나"로 두어야 합니다.</p>
+    </div>
+    <div class="card sendcard own">
+      <h3>고객 설계 코드 불러오기</h3>
+      <p class="hint">고객님이 카톡으로 보낸 내용을 통째로 붙여 넣고 "불러오기"를 누르면 지금 현장에 고객님 설계가 열립니다. 확인 후 "저장 · 고객 링크에 반영"을 누르세요.</p>
+      <textarea id="importIn" placeholder="카톡 내용 붙여 넣기 (TBT로 시작하는 코드 포함)" aria-label="설계 코드"></textarea>
+      <div style="margin-top:8px"><button class="btn main" type="button" id="btnImport">불러오기</button></div>
+    </div>
+  </div>
+</div>
+<div id="print"></div>
+<div id="toast" hidden=""></div>
+<div class="card" id="noAccess" hidden="" style="max-width:520px;width:calc(100% - 32px);margin:40px auto">
+  <span class="lchip"><img src="data:image/png;base64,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" alt="THE BUILD TOP"></span>
+  <h3>이 링크로는 볼 수 있는 설계가 없습니다</h3>
+  <p class="hint">링크가 끊겼거나, 카톡에서 주소 끝부분이 잘렸을 수 있습니다. 더빌드탑에 새 링크를 요청해 주세요.</p>
+  <div class="contact">상담 전화 <b>010-5467-9349</b> <button class="btn mini" type="button" id="btnTel2">번호 복사</button></div>
+  <textarea id="telBox" hidden="" readonly="" aria-label="전화번호"></textarea>
+</div>
+<script type="application/json" id="tbtData">{"grants":[{"h":"dcd06e1beb61a11cd506d29645db4338","iv":"8vAHw0yZE4L4yWJ7","ct":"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"},{"h":"48bf44a16d74f7daedf5d87a3bb344b5","iv":"Vm2eyWDDER8lHsV3","ct":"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"}]}</script>
+
 <script>
-var h=/^#c-[a-z0-9]{16,40}$/.test(location.hash)?location.hash:'';
-var u='https://claude.ai/artifact/Uo2oompzWrfuEhGnW6wVAH'+h;
-document.getElementById('go').href=u;
-setTimeout(function(){location.replace(u)},600);
-</script>
-</body>
-</html>
+"use strict";
+const SRC_BODY=(()=>{const h=document.body.innerHTML,i=h.indexOf("<!--TBT-START-->");return i>=0?h.slice(i):h})();
+const TYPES={
+ '하부장':{w:800,h:720,d:560,elev:100,doors:2,drawers:0,shelves:1,kick:true},
+ '싱크하부장':{w:900,h:720,d:560,elev:100,doors:2,drawers:0,shelves:0,kick:true,sinkBrand:'백조씽크',sinkModel:'',sinkType:'사각 싱글',sinkMount:'언더',sinkW:850,sinkD:480},
+ '서랍장':{w:600,h:720,d:560,elev:100,doors:0,drawers:3,shelves:0,kick:true},
+ '상부장':{w:800,h:700,d:330,elev:1450,doors:2,drawers:0,shelves:2,kick:false},
+ '키큰장':{w:600,h:2100,d:560,elev:100,doors:2,drawers:0,shelves:4,kick:true},
+ '옷장':{w:900,h:2300,d:600,elev:0,doors:2,drawers:0,shelves:1,kick:false},
+ '신발장':{w:900,h:1100,d:350,elev:100,doors:2,drawers:0,shelves:4,kick:true},
+ '오픈선반장':{w:800,h:1800,d:350,elev:0,doors:0,drawers:0,shelves:4,kick:false},
+ '인덕션 2구':{w:600,h:720,d:560,elev:100,doors:0,drawers:2,shelves:0,kick:true,cutW:270,cutD:490},
+ '인덕션 3구':{w:600,h:720,d:560,elev:100,doors:0,drawers:2,shelves:0,kick:true,cutW:560,cutD:490},
+ '인덕션 5구':{w:900,h:720,d:560,elev:100,doors:0,drawers:2,shelves:0,kick:true,cutW:860,cutD:490},
+ '후드장':{w:600,h:700,d:330,elev:1450,doors:2,drawers:0,shelves:0,kick:false,gapH:300},
+ '냉장고장':{w:960,h:2300,d:650,elev:0,doors:2,drawers:0,shelves:0,kick:false,gapH:1850},
+ '식기세척기':{w:600,h:720,d:560,elev:100,doors:0,drawers:0,shelves:0,kick:true}
+};
+const EXTRA=['gapH','cutW','cutD','sinkBrand','sinkModel','sinkType','sinkMount','sinkW','sinkD'];
+const BRANDS={'더빌드탑 자체 제작':[],'한샘':['유로','키친바흐'],'현대리바트':['리바트키친'],'에넥스':[],'예림':['예림 인테리어 키친'],'영림':[]};
+const FINISH=['PET','LPM(멜라민)','우레탄 도장','수성 도장','하이그로시','PP','ABS','PVC 필름(랩핑)','천연무늬목','HPL'];
+const SINK_BRANDS=['백조씽크','한샘','블랑코(BLANCO)','프랑케(FRANKE)'];
+const SINK_TYPES=['사각 싱글','엠보 사각','더블볼','원형'];
+const SINK_MOUNT=['언더','탑'];
+const SINK_SIZES=['780×450','850×480','900×480','980×480','1000×500'];
+function brandTxt(){const b=ST.set.brand||{};return `${[b.name,b.series].filter(Boolean).join(' ')||'-'} · 도어 ${b.finish||'-'} · 몸통 ${b.grade||'-'}`}
+function normalize(){
+ if(!ST.set.brand)ST.set.brand={name:'더빌드탑 자체 제작',series:'',finish:'PET',grade:'E0'};
+ ST.cabs.forEach(c=>{if(c.type==='싱크하부장'&&c.sinkW===undefined){const d=TYPES['싱크하부장'];['sinkBrand','sinkModel','sinkType','sinkMount','sinkW','sinkD'].forEach(k=>c[k]=d[k])}});
+}
+const COL={body:'#ECE6DA',door:'#9C7650',back:'#D2C8B6',box:'#DCD2C0',kick:'#4A4640',app:'#2E2E30',appl:'#C4C8CC',sink:'#9EA4AA'};
+const MATKEYS=['body','door','back'];
+let ST;
+function today(){const d=new Date();return d.toISOString().slice(0,10)}
+function uid(){return Math.random().toString(36).slice(2,9)}
+function mkCab(type,name){return Object.assign({id:uid(),name:name||type,type,off:0},JSON.parse(JSON.stringify(TYPES[type])))}
+function defaults(){
+ return {project:{name:'샘플 주방',client:'',date:today(),memo:''},
+  set:{tb:18,td:18,tk:9,sheetL:2440,sheetW:1220,kerf:4,trim:10,gap:3,drawerH:180,grain:true,
+   mat:{body:'PB 18T 백색 LPM',door:'PET 도어 18T',back:'MDF 9T'},brand:{name:'더빌드탑 자체 제작',series:'',finish:'PET',grade:'E0'}},
+  cabs:[mkCab('냉장고장','냉장고장'),Object.assign(mkCab('서랍장','서랍장 A'),{w:600}),mkCab('인덕션 3구','인덕션장 3구'),
+        mkCab('식기세척기','식기세척기 자리'),mkCab('싱크하부장','싱크장'),
+        Object.assign(mkCab('상부장','상부장 B'),{w:600}),mkCab('후드장','후드장'),mkCab('상부장','상부장 C'),Object.assign(mkCab('상부장','상부장 D'),{w:700})]};
+}
+ST=null;
+if(!ST||!ST.cabs)ST=defaults();
+function persist(){if(typeof markDirty==='function')markDirty()}
+
+/* ---------- 부재 생성 ---------- */
+function isUpper(c){return c.type==='상부장'||c.type==='후드장'}
+function isTall(c){return !isUpper(c)&&(+c.elev)+(+c.h)>1400}
+function layout(){
+ const cur={low:0,up:0};
+ return ST.cabs.map(c=>{let x;const o=+c.off||0,w=+c.w;
+  if(isUpper(c)){x=cur.up+o;cur.up=x+w}
+  else if(isTall(c)){x=Math.max(cur.low,cur.up)+o;cur.low=cur.up=x+w}
+  else{x=cur.low+o;cur.low=x+w}
+  return x});
+}
+function isInd(c){return String(c.type).indexOf('인덕션')===0}
+function cabNote(c){const t=+ST.set.tb;
+ if(isInd(c))return `상판 인덕션 타공 ${c.cutW}×${c.cutD} (제품 설명서 치수 확인) · 서랍 뒤 환기 공간 확보`;
+ if(c.type==='후드장')return `아래 ${c.gapH} 후드 공간 · 중간판 덕트 타공 Ø150 (현장 확인)`;
+ if(c.type==='냉장고장')return `냉장고 공간 폭 ${c.w-2*t} × 높이 ${c.gapH} (냉장고보다 좌우·위 여유 확인)`;
+ if(c.type==='싱크하부장'&&c.sinkW!==undefined){const inner=c.w-2*t;return `씽크볼 ${c.sinkBrand||''}${c.sinkModel?' '+c.sinkModel:''} · ${c.sinkType} ${c.sinkW}×${c.sinkD} · ${c.sinkMount} 설치 — 상판 타공은 제품 타공 도면 확인`+(c.sinkW>inner?` ⚠ 씽크볼이 장 안쪽 폭(${inner})보다 커서 장 폭을 늘리거나 볼을 줄여야 합니다`:'')}
+ if(c.type==='식기세척기')return `식기세척기 공간 폭 ${c.w} × 높이 ${(+c.elev)+(+c.h)} (빌트인 기기 규격 확인) · 몸통 없음`;
+ return '';}
+function bd0(D,tk){return Math.round(Math.max(250,Math.floor((D-tk-30)/50)*50)*0.75)}
+function genParts(c,x0,S){
+ const t=+S.tb,td=+S.td,tk=+S.tk,g=+S.gap,P=[],T=c.type;
+ const W=+c.w,H=+c.h,D=+c.d,z0=+c.elev,nd=Math.max(0,c.drawers|0),ndr=Math.max(0,c.doors|0),ns=Math.max(0,c.shelves|0);
+ const iw=W-2*t;
+ const add=(name,mat,L,Wd,Th,el,es,grain,box,kind,note)=>{
+   L=Math.round(L);Wd=Math.round(Wd);
+   if(!grain&&Wd>L){[L,Wd]=[Wd,L];[el,es]=[es,el]}
+   P.push({cab:c.name,cabId:c.id,name,mat,L,W:Wd,T:Th,el,es,grain:!!grain,box,kind:kind||mat,note:note||''});
+ };
+ const app=(name,box,kind)=>P.push({cab:c.name,cabId:c.id,name,mat:'app',L:0,W:0,T:0,el:0,es:0,grain:false,box,kind:kind||'app',app:true,note:''});
+ const kick=()=>{if(c.kick&&z0>20)add('걸레받이','door',W,z0-5,t,1,0,false,[x0,D-60,0,x0+W,D-60+t,z0-5],'kick')};
+ if(T==='식기세척기'){
+   add('식기세척기 도어판','door',H-g,W-g,td,2,2,true,[x0+g/2,D,z0+g/2,x0+W-g/2,D+td,z0+H-g/2],'door','기기 도어에 부착');P[P.length-1].hinge='B';
+   kick();
+   app('식기세척기(참고)',[x0+5,20,0,x0+W-5,D,z0+H-25],'appl');
+   return P;
+ }
+ const open=(T==='냉장고장'||T==='후드장')?Math.max(0,Math.min(H-2*t-50,+c.gapH||0)):0;
+ const zs=z0+open,Hs=H-open;
+ add('측판(좌)','body',H,D,t,1,0,true,[x0,0,z0,x0+t,D,z0+H]);
+ add('측판(우)','body',H,D,t,1,0,true,[x0+W-t,0,z0,x0+W,D,z0+H]);
+ if(T==='후드장')add('중간판','body',iw,D,t,1,0,false,[x0+t,0,zs,x0+W-t,D,zs+t],'body','덕트 타공 Ø150');
+ else add(T==='냉장고장'?'지판(냉장고 위)':'지판','body',iw,D,t,1,0,false,[x0+t,0,zs,x0+W-t,D,zs+t]);
+ if(isInd(c)||T==='싱크하부장'){
+   add('앞띠','body',iw,100,t,1,0,false,[x0+t,D-100,zs+Hs-t,x0+W-t,D,zs+Hs],'body',isInd(c)?'인덕션 타공 위치 피해서':'씽크볼 위치 피해서');
+   add('뒷띠','body',iw,100,t,0,0,false,[x0+t,0,zs+Hs-t,x0+W-t,100,zs+Hs]);
+ } else add('천판','body',iw,D,t,1,0,false,[x0+t,0,zs+Hs-t,x0+W-t,D,zs+Hs]);
+ add('뒷판','back',Hs-2*t,iw,tk,0,0,false,[x0+t,0,zs+t,x0+W-t,tk,zs+Hs-t]);
+ let fh=+S.drawerH||180;
+ if(nd>0&&ndr===0)fh=(Hs-g-(nd-1)*g)/nd;
+ let ztop=zs+Hs-g/2;
+ const fw=W-g;
+ for(let i=0;i<nd;i++){
+   const zb=ztop-fh;
+   const drId=c.id+'-'+i;
+   add('서랍앞판','door',fw,fh,td,2,2,true,[x0+g/2,D,zb,x0+g/2+fw,D+td,ztop]);P[P.length-1].dr=drId;P[P.length-1].slide=bd0(D,tk);
+   const bw=iw-26,bh=Math.max(80,Math.min(fh-50,250)),bd=Math.max(250,Math.floor((D-tk-30)/50)*50),bz=zb+20;
+   const bx=x0+t+13;
+   add('서랍 옆판(좌)','body',bd,bh,t,1,0,false,[bx,D-bd,bz,bx+t,D,bz+bh],'box');
+   add('서랍 옆판(우)','body',bd,bh,t,1,0,false,[bx+bw-t,D-bd,bz,bx+bw,D,bz+bh],'box');
+   add('서랍 앞대','body',bw-2*t,bh,t,1,0,false,[bx+t,D-t,bz,bx+bw-t,D,bz+bh],'box');
+   add('서랍 뒷대','body',bw-2*t,bh,t,1,0,false,[bx+t,D-bd,bz,bx+bw-t,D-bd+t,bz+bh],'box');
+   add('서랍 바닥','back',bw,bd,tk,0,0,false,[bx,D-bd,bz-tk,bx+bw,D,bz],'back');
+   for(let q=P.length-5;q<P.length;q++){P[q].dr=drId;P[q].slide=bd0(D,tk)}
+   ztop=zb-g;
+ }
+ let shelfTop=zs+Hs-t;
+ if(nd>0&&ndr>0){
+   const zm=ztop+g/2-t;
+   add('중간판','body',iw,D-tk,t,1,0,false,[x0+t,tk,zm,x0+W-t,D,zm+t]);
+   shelfTop=zm;
+ }
+ if(ndr>0){
+   const zb=zs+g/2,dh=ztop-zb,dw=(W-g-(ndr-1)*g)/ndr;
+   if(dh>50)for(let i=0;i<ndr;i++){const x=x0+g/2+i*(dw+g);
+     add(ndr===1?'문':`문(${i+1})`,'door',dh,dw,td,2,2,true,[x,D,zb,x+dw,D+td,zb+dh]);P[P.length-1].hinge=(ndr===1||i<ndr/2)?'L':'R';}
+ }
+ if(!(nd>0&&ndr===0)&&ns>0){
+   const zb=zs+t;
+   for(let i=0;i<ns;i++){const z=zb+(shelfTop-zb)*(i+1)/(ns+1)-t/2;
+     add('선반','body',iw-2,D-tk-20,t,1,0,false,[x0+t+1,tk,z,x0+W-t-1,D-20,z+t]);}
+ }
+ kick();
+ if(isInd(c)){const cw=(+c.cutW||560)+30,cd=(+c.cutD||490)+30,cx=x0+W/2,cy=Math.min(D-cd/2-30,D/2+20);
+   app('인덕션(참고)',[cx-cw/2,cy-cd/2,zs+Hs,cx+cw/2,cy+cd/2,zs+Hs+6],'app');}
+ if(T==='후드장')app('후드(참고)',[x0+t+2,20,zs-170,x0+W-t-2,D,zs],'appl');
+ if(T==='싱크하부장'&&+c.sinkW>0){const sw=+c.sinkW,sd=+c.sinkD||450,cx=x0+W/2,cy=Math.max(sd/2+10,Math.min(D-sd/2-40,D/2+20));
+   app('씽크볼(참고)',[cx-sw/2,cy-sd/2,zs+Hs-200,cx+sw/2,cy+sd/2,zs+Hs+2],'sink');}
+ if(T==='냉장고장')app('냉장고(참고)',[x0+t+15,30,z0,x0+W-t-15,D+40,z0+open-25],'appl');
+ return P;
+}
+function allParts(){const xs=layout();let P=[];ST.cabs.forEach((c,i)=>{P=P.concat(genParts(c,xs[i],ST.set))});return P}
+function edgeLen(p){return p.el*p.L+p.es*p.W}
+function edgeTxt(p){const a=[];if(p.el)a.push('길이'+p.el);if(p.es)a.push('폭'+p.es);return a.length?a.join('·'):'-'}
+
+/* ---------- 원장 배치 (MaxRects) ---------- */
+function nest(parts,S){
+ const k=+S.kerf,tr=+S.trim,BW=S.sheetL-2*tr+k,BH=S.sheetW-2*tr+k;
+ const items=parts.map(p=>({p,w:p.L+k,h:p.W+k,rot:!(S.grain&&p.grain)}))
+   .sort((a,b)=>(b.w*b.h-a.w*a.h)||(Math.max(b.w,b.h)-Math.max(a.w,a.h)));
+ const sheets=[],over=[];
+ const newSheet=()=>({free:[{x:0,y:0,w:BW,h:BH}],placed:[]});
+ const find=(sh,it)=>{let best=null;
+   const ors=[[it.w,it.h,false]];if(it.rot&&it.w!==it.h)ors.push([it.h,it.w,true]);
+   for(const f of sh.free)for(const [w,h,r] of ors){if(w<=f.w&&h<=f.h){
+     const s1=Math.min(f.w-w,f.h-h),s2=Math.max(f.w-w,f.h-h);
+     if(!best||s1<best.s1||(s1===best.s1&&s2<best.s2))best={x:f.x,y:f.y,w,h,r,s1,s2};}}
+   return best};
+ const place=(sh,it,b)=>{
+   sh.placed.push({p:it.p,x:b.x+tr,y:b.y+tr,w:b.w-k,h:b.h-k,r:b.r});
+   const nf=[];
+   for(const f of sh.free){
+     if(b.x>=f.x+f.w||b.x+b.w<=f.x||b.y>=f.y+f.h||b.y+b.h<=f.y){nf.push(f);continue}
+     if(b.x>f.x)nf.push({x:f.x,y:f.y,w:b.x-f.x,h:f.h});
+     if(b.x+b.w<f.x+f.w)nf.push({x:b.x+b.w,y:f.y,w:f.x+f.w-b.x-b.w,h:f.h});
+     if(b.y>f.y)nf.push({x:f.x,y:f.y,w:f.w,h:b.y-f.y});
+     if(b.y+b.h<f.y+f.h)nf.push({x:f.x,y:b.y+b.h,w:f.w,h:f.y+f.h-b.y-b.h});
+   }
+   sh.free=nf.filter((a,i)=>!nf.some((c,j)=>j!==i&&a.x>=c.x&&a.y>=c.y&&a.x+a.w<=c.x+c.w&&a.y+a.h<=c.y+c.h&&(j<i||a.x!==c.x||a.y!==c.y||a.w!==c.w||a.h!==c.h)));
+ };
+ for(const it of items){let ok=false;
+   for(const sh of sheets){const b=find(sh,it);if(b){place(sh,it,b);ok=true;break}}
+   if(!ok){const sh=newSheet();const b=find(sh,it);if(b){place(sh,it,b);sheets.push(sh)}else over.push(it.p)}
+ }
+ sheets.forEach(sh=>{sh.use=sh.placed.reduce((a,q)=>a+q.w*q.h,0)/(S.sheetL*S.sheetW)});
+ return {sheets,over};
+}
+function nestAll(P){
+ const out={};
+ MATKEYS.forEach(m=>{
+   const byT={};P.filter(p=>p.mat===m).forEach(p=>{(byT[p.T]=byT[p.T]||[]).push(p)});
+   Object.keys(byT).forEach(T=>{out[m+'|'+T]={mat:m,T:+T,...nest(byT[T],ST.set)}});
+ });
+ return out;
+}
+
+/* ---------- 화면 ---------- */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function matName(m,T){return ST.set.mat[m]||m}
+function bindForm(){
+ document.querySelectorAll('[data-p]').forEach(el=>{el.value=ST.project[el.dataset.p]||'';el.oninput=()=>{ST.project[el.dataset.p]=el.value;persist()}});
+ document.querySelectorAll('[data-s]').forEach(el=>{const k=el.dataset.s;
+   if(el.type==='checkbox'){el.checked=!!ST.set[k];el.onchange=()=>{ST.set[k]=el.checked;update()}}
+   else{el.value=ST.set[k];el.onchange=()=>{ST.set[k]=+el.value||0;update()}}});
+ document.querySelectorAll('[data-m]').forEach(el=>{el.value=ST.set.mat[el.dataset.m];el.onchange=()=>{ST.set.mat[el.dataset.m]=el.value;update()}});
+ $('#dlBrand').innerHTML=Object.keys(BRANDS).map(b=>`<option value="${b}">`).join('');
+ $('#dlSink').innerHTML=SINK_BRANDS.map(b=>`<option value="${b}">`).join('');
+ $('[data-b=finish]').innerHTML=FINISH.map(x=>`<option>${x}</option>`).join('');
+ const ser=()=>{$('#dlSeries').innerHTML=(BRANDS[ST.set.brand.name]||[]).map(x=>`<option value="${x}">`).join('')};ser();
+ document.querySelectorAll('[data-b]').forEach(el=>{const k=el.dataset.b;el.value=ST.set.brand[k]||'';
+   el.onchange=()=>{ST.set.brand[k]=el.value;
+     if(k==='name'){ser()}
+     if(k==='finish'){ST.set.mat.door=`${el.value} 도어 ${ST.set.td}T`;$('[data-m=door]').value=ST.set.mat.door}
+     update()}});
+}
+function renderCabs(){
+ const F=[['type','종류'],['w','폭'],['h','높이'],['d','깊이'],['elev','설치높이'],['off','띄움'],['doors','문 개수'],['drawers','서랍 개수'],['shelves','선반 개수']];
+ $('#cabs').innerHTML=ST.cabs.map((c,i)=>`<div class="cab" data-i="${i}">
+  <div class="hd"><span class="no">${i+1}</span><input value="${esc(c.name)}" data-k="name">
+   <button class="btn mini" data-a="up" title="위로">▲</button><button class="btn mini" data-a="dn" title="아래로">▼</button>
+   <button class="btn mini" data-a="cp">복사</button><button class="btn mini" data-a="rm">삭제</button></div>
+  <div class="grid">${F.concat(c.gapH!==undefined?[['gapH',c.type==='냉장고장'?'냉장고 공간 높이':'후드 공간 높이']]:[],c.cutW!==undefined?[['cutW','타공 가로'],['cutD','타공 세로']]:[]).map(([k,l])=>k==='type'
+   ?`<label class="f">${l}<select data-k="type">${Object.keys(TYPES).map(t=>`<option${t===c.type?' selected':''}>${t}</option>`).join('')}</select></label>`
+   :`<label class="f">${l}<input type="number" data-k="${k}" value="${c[k]}"></label>`).join('')}</div>
+  ${c.sinkW!==undefined?`<div class="grid" style="margin-top:8px;padding-top:8px;border-top:1px dashed var(--line)">
+   <label class="f">씽크볼 브랜드<input list="dlSink" data-k="sinkBrand" data-str="1" value="${esc(c.sinkBrand||'')}"></label>
+   <label class="f">모델명<input data-k="sinkModel" data-str="1" value="${esc(c.sinkModel||'')}" placeholder="카탈로그 모델명"></label>
+   <label class="f">볼 형태<select data-k="sinkType" data-str="1">${SINK_TYPES.map(x=>`<option${x===c.sinkType?' selected':''}>${x}</option>`).join('')}</select></label>
+   <label class="f">설치 방식<select data-k="sinkMount" data-str="1">${SINK_MOUNT.map(x=>`<option${x===c.sinkMount?' selected':''}>${x}</option>`).join('')}</select></label>
+   <label class="f">볼 가로<input type="number" data-k="sinkW" value="${c.sinkW}"></label>
+   <label class="f">볼 세로<input type="number" data-k="sinkD" value="${c.sinkD}"></label>
+   <label class="f">일반 규격 예시<select data-k="sinkPreset" data-str="1"><option value="">골라서 넣기</option>${SINK_SIZES.map(x=>`<option>${x}</option>`).join('')}</select></label>
+  </div>`:''}
+  <label class="chk" style="margin-top:6px"><input type="checkbox" data-k="kick"${c.kick?' checked':''}> 걸레받이</label>
+  ${cabNote(c)?`<div class="hint" style="margin-top:4px;color:#8A6A3A">${esc(cabNote(c))}</div>`:''}
+ </div>`).join('');
+ $('#cabCount').textContent=`(${ST.cabs.length}개)`;
+ $('#cabs').querySelectorAll('.cab').forEach(div=>{const i=+div.dataset.i,c=ST.cabs[i];
+  div.querySelectorAll('[data-k]').forEach(el=>{el.onchange=()=>{const k=el.dataset.k;
+    if(k==='type'){const keep={id:c.id,name:c.name,off:c.off};EXTRA.forEach(e=>delete c[e]);Object.assign(c,JSON.parse(JSON.stringify(TYPES[el.value])),keep,{type:el.value});renderCabs()}
+    else if(k==='sinkPreset'){if(el.value){const [a,b]=el.value.split('×');c.sinkW=+a;c.sinkD=+b;renderCabs()}}else if(k==='kick')c.kick=el.checked;else if(k==='name'||el.dataset.str)c[k]=el.value;else c[k]=+el.value||0;if(k!=='name'&&k!=='type'){const h=div.querySelector('.hint');if(h)h.textContent=cabNote(c)}update()}});
+  div.querySelectorAll('[data-a]').forEach(b=>{b.onclick=()=>{const a=b.dataset.a;
+    if(a==='rm'){if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='삭제 확인';setTimeout(()=>{b.dataset.sure='';b.textContent='삭제'},3000);return}ST.cabs.splice(i,1)}
+    if(a==='cp')ST.cabs.splice(i+1,0,Object.assign(JSON.parse(JSON.stringify(c)),{id:uid(),name:c.name+' 복사'}));
+    if(a==='up'&&i>0)[ST.cabs[i-1],ST.cabs[i]]=[ST.cabs[i],ST.cabs[i-1]];
+    if(a==='dn'&&i<ST.cabs.length-1)[ST.cabs[i+1],ST.cabs[i]]=[ST.cabs[i],ST.cabs[i+1]];
+    renderCabs();update()}});
+ });
+}
+$('#addrow').innerHTML=Object.keys(TYPES).map(t=>`<button class="btn mini" data-add="${t}">+ ${t}</button>`).join('');
+$('#addrow').onclick=e=>{const t=e.target.dataset.add;if(!t)return;ST.cabs.push(mkCab(t,t+' '+String.fromCharCode(65+ST.cabs.length%26)));renderCabs();update()};
+$('#tabs').onclick=e=>{const t=e.target.dataset.t;if(!t)return;
+ document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));
+ ['v3d','vlist','vnest'].forEach(id=>$('#'+id).hidden=id!==t);if(t==='v3d')draw3D()};
+
+let CUR={P:[],N:{}};
+function groupList(P){
+ const rows=[],map=new Map();
+ P.forEach(p=>{const key=[p.cabId,p.name.replace(/\(\d+\)$/,''),p.mat,p.L,p.W,p.T,p.el,p.es,p.grain].join('|');
+  if(map.has(key))map.get(key).q++;else{const r={...p,name:p.name.replace(/\(\d+\)$/,''),q:1};map.set(key,r);rows.push(r)}});
+ return rows;
+}
+function update(){
+ persist();
+ CUR.all=allParts();CUR.P=CUR.all.filter(p=>!p.app);CUR.N=nestAll(CUR.P);CUR.rows=groupList(CUR.P);
+ const sheets=Object.values(CUR.N).reduce((a,n)=>a+n.sheets.length,0);
+ const edge=CUR.P.reduce((a,p)=>a+edgeLen(p),0)/1000;
+ const over=Object.values(CUR.N).reduce((a,n)=>a.concat(n.over),[]);
+ $('#stats').innerHTML=[['가구',ST.cabs.length+'개'],['부재',CUR.P.length+'개'],['원장',sheets+'장'],['엣지(테두리) 합계',edge.toFixed(1)+' m']]
+   .map(([a,b],i)=>`<div class="stat${i?' fac':''}"><b>${b}</b><span>${a}</span></div>`).join('')
+   +Object.values(CUR.N).map(n=>`<div class="stat fac"><b>${n.sheets.length}장</b><span>${esc(matName(n.mat))} ${n.T}T</span></div>`).join('');
+ // 부재 리스트
+ let h='<table><thead><tr><th>No</th><th>부재명</th><th>자재</th><th class="n">길이</th><th class="n">폭</th><th class="n">두께</th><th class="n">수량</th><th>엣지</th><th class="n">엣지(m)</th><th>결</th><th>비고</th></tr></thead><tbody>';
+ let no=0,last='';
+ CUR.rows.forEach(r=>{if(r.cabId!==last){last=r.cabId;h+=`<tr class="grp"><td colspan="11">${esc(r.cab)}</td></tr>`}
+  h+=`<tr><td>${++no}</td><td>${esc(r.name)}</td><td>${esc(matName(r.mat))}</td><td class="n">${r.L}</td><td class="n">${r.W}</td><td class="n">${r.T}</td><td class="n">${r.q}</td><td>${edgeTxt(r)}</td><td class="n">${(edgeLen(r)*r.q/1000).toFixed(2)}</td><td>${r.grain&&ST.set.grain?'고정':'-'}</td><td>${esc(r.note||'')}</td></tr>`});
+ h+='</tbody></table>';
+ $('#listTbl').innerHTML=h;
+ // 재단도
+ let n='';
+ if(over.length)n+=`<p class="warn">원장보다 커서 배치하지 못한 부재: ${over.map(p=>esc(p.cab+' '+p.name+' '+p.L+'×'+p.W)).join(', ')}</p>`;
+ Object.values(CUR.N).forEach(g=>g.sheets.forEach((sh,i)=>{
+   n+=`<div class="sheet"><h4>${esc(matName(g.mat))} ${g.T}T — ${i+1} / ${g.sheets.length}장 · 사용률 ${(sh.use*100).toFixed(0)}% · 부재 ${sh.placed.length}개</h4>${sheetSVG(sh,g.mat)}</div>`}));
+ $('#nestOut').innerHTML=n||'<p class="hint">부재가 없습니다.</p>';
+ draw3D();
+}
+function sheetSVG(sh,m){
+ const S=ST.set,L=S.sheetL,W=S.sheetW;
+ const fill={body:'#F1EBDF',door:'#E6D3BC',back:'#E9E4DA'}[m];
+ let s=`<svg viewBox="-20 -20 ${L+40} ${W+40}" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif">
+ <rect x="0" y="0" width="${L}" height="${W}" fill="#fff" stroke="#1F1E1C" stroke-width="3"/>
+ <rect x="${S.trim}" y="${S.trim}" width="${L-2*S.trim}" height="${W-2*S.trim}" fill="none" stroke="#bbb" stroke-dasharray="10 8"/>`;
+ sh.placed.forEach(q=>{
+  const fs=Math.max(14,Math.min(34,Math.min(q.w,q.h)/4.2));
+  const len=q.r?q.p.W:q.p.L,wid=q.r?q.p.L:q.p.W;
+  s+=`<g><rect x="${q.x}" y="${q.y}" width="${q.w}" height="${q.h}" fill="${fill}" stroke="#6B5230" stroke-width="2"/>`;
+  if(q.w>90&&q.h>40){
+   s+=`<text x="${q.x+q.w/2}" y="${q.y+q.h/2-fs*.25}" font-size="${fs}" text-anchor="middle" fill="#1F1E1C">${esc(q.p.cab)} ${esc(q.p.name)}</text>`;
+   s+=`<text x="${q.x+q.w/2}" y="${q.y+q.h/2+fs*.95}" font-size="${fs}" text-anchor="middle" fill="#6B5230" font-weight="bold">${len}×${wid}${q.r?' (회전)':''}</text>`;
+  } else s+=`<text x="${q.x+q.w/2}" y="${q.y+q.h/2+5}" font-size="14" text-anchor="middle">${len}×${wid}</text>`;
+  s+='</g>';
+ });
+ s+=`<text x="${L/2}" y="-4" font-size="16" text-anchor="middle" fill="#666">${L}</text><text x="-6" y="${W/2}" font-size="16" text-anchor="end" fill="#666">${W}</text></svg>`;
+ return s;
+}
+
+/* ---------- 3D ---------- */
+const VIEW={yaw:-0.6,pitch:0.45,zoom:1,px:0,py:0};
+function setView(y,p){VIEW.yaw=y;VIEW.pitch=p;VIEW.zoom=1;VIEW.px=VIEW.py=0;draw3D()}
+function zoom(f){VIEW.zoom*=f;draw3D()}
+function shade(hex,k,a){const n=parseInt(hex.slice(1),16);const r=Math.min(255,(n>>16)*k),g=Math.min(255,((n>>8)&255)*k),b=Math.min(255,(n&255)*k);return `rgba(${r|0},${g|0},${b|0},${a})`}
+function partXf(p,t){
+ const b=p.box,I={pt:q=>q,n:n=>n};
+ if(!t)return I;
+ if(p.dr){const d=t*(p.slide||300);return {pt:q=>[q[0],q[1]+d,q[2]],n:n=>n}}
+ if(p.hinge==='L'||p.hinge==='R'){const a=(p.hinge==='L'?1:-1)*t*Math.PI*0.55,ca=Math.cos(a),sa=Math.sin(a),hx=p.hinge==='L'?b[0]:b[3],hy=b[1];
+  return {pt:q=>{const dx=q[0]-hx,dy=q[1]-hy;return [hx+dx*ca-dy*sa,hy+dx*sa+dy*ca,q[2]]},n:n=>[n[0]*ca-n[1]*sa,n[0]*sa+n[1]*ca,n[2]]}}
+ if(p.hinge==='B'){const a=t*Math.PI*0.45,ca=Math.cos(a),sa=Math.sin(a),hy=b[1],hz=b[2];
+  return {pt:q=>{const dy=q[1]-hy,dz=q[2]-hz;return [q[0],hy+dy*ca+dz*sa,hz-dy*sa+dz*ca]},n:n=>[n[0],n[1]*ca+n[2]*sa,-n[1]*sa+n[2]*ca]}}
+ return I;
+}
+function render3D(cv,P,V,hideDoor,openT){
+ openT=openT||0;
+ const dpr=window.devicePixelRatio||1,w=cv.clientWidth||cv.width,h=cv.clientHeight||cv.height;
+ if(cv.clientWidth){cv.width=w*dpr;cv.height=h*dpr}
+ const ctx=cv.getContext('2d');ctx.setTransform(cv.clientWidth?dpr:1,0,0,cv.clientWidth?dpr:1,0,0);ctx.clearRect(0,0,w,h);
+ const B=P.filter(p=>!(hideDoor&&p.kind==='door')).map(p=>p.box);
+ if(!B.length)return;
+ let mn=[1e9,1e9,0],mx=[-1e9,-1e9,-1e9];
+ B.forEach(b=>{for(let i=0;i<3;i++){mn[i]=Math.min(mn[i],b[i]);mx[i]=Math.max(mx[i],b[i+3])}});
+ const c=[(mn[0]+mx[0])/2,(mn[1]+mx[1])/2,(mn[2]+mx[2])/2],size=Math.max(mx[0]-mn[0],mx[2]-mn[2],mx[1]-mn[1]);
+ const sc=V.zoom*Math.min(w,h)/size*0.82;
+ const cy=Math.cos(V.yaw),sy=Math.sin(V.yaw),cp=Math.cos(V.pitch),sp=Math.sin(V.pitch);
+ const tf=(x,y,z)=>{const X=x-c[0],Y=y-c[1],Z=z-c[2];const x1=X*cy-Y*sy,y1=X*sy+Y*cy;return [w/2+V.px+x1*sc,h/2+V.py-(Z*cp-y1*sp)*sc,y1*cp+Z*sp]};
+ const L=[0.35,0.6,0.7];
+ // 바닥
+ const fl=[[mn[0]-200,-50,0],[mx[0]+200,-50,0],[mx[0]+200,mx[1]+600,0],[mn[0]-200,mx[1]+600,0]].map(v=>tf(...v));
+ ctx.fillStyle='rgba(120,105,85,.10)';ctx.beginPath();fl.forEach((q,i)=>i?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1]));ctx.fill();
+ const faces=[];
+ const N=[[-1,0,0],[1,0,0],[0,-1,0],[0,1,0],[0,0,-1],[0,0,1]];
+ P.forEach(p=>{if(hideDoor&&p.kind==='door')return;const b=p.box;
+  const X=partXf(p,openT);
+  const v=(i,j,k)=>X.pt([b[i?3:0],b[j?4:1],b[k?5:2]]);
+  const F=[[v(0,0,0),v(0,1,0),v(0,1,1),v(0,0,1)],[v(1,0,0),v(1,1,0),v(1,1,1),v(1,0,1)],[v(0,0,0),v(1,0,0),v(1,0,1),v(0,0,1)],
+   [v(0,1,0),v(1,1,0),v(1,1,1),v(0,1,1)],[v(0,0,0),v(1,0,0),v(1,1,0),v(0,1,0)],[v(0,0,1),v(1,0,1),v(1,1,1),v(0,1,1)]];
+  const ctr=X.pt([(b[0]+b[3])/2,(b[1]+b[4])/2,(b[2]+b[5])/2]);
+  const dep=tf(...ctr)[2]+(p.kind==='door'&&!openT?1e4:0)+(p.dr&&openT?2000*openT:0);
+  F.forEach((f,i)=>{const n=X.n(N[i]);const ny1=n[0]*sy+n[1]*cy,nd=ny1*cp+n[2]*sp;if(nd<=0.0001)return;
+   const pts=f.map(q=>tf(...q));
+   const lt=Math.max(0,n[0]*L[0]+n[1]*L[1]+n[2]*L[2]);
+   faces.push({pts,dep,col:shade(COL[p.kind]||COL.body,0.72+0.38*lt,1),door:p.kind==='door'})});
+ });
+ faces.sort((a,b)=>a.dep-b.dep);
+ ctx.lineJoin='round';
+ faces.forEach(f=>{ctx.beginPath();f.pts.forEach((q,i)=>i?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1]));ctx.closePath();
+  ctx.fillStyle=f.col;ctx.fill();ctx.strokeStyle=f.door?'rgba(40,28,15,.55)':'rgba(60,50,40,.35)';ctx.lineWidth=0.8;ctx.stroke()});
+ // 전체 치수
+ const tot=layout().reduce((a,x,i)=>Math.max(a,x+(+ST.cabs[i].w)),0);
+ ctx.fillStyle='#6B655C';ctx.font='12px sans-serif';ctx.fillText(`전체 길이 ${tot} mm`,12,h-12);
+}
+let OPEN_T=0,OPEN_GOAL=0,openRaf=0;
+function draw3D(){const cv=$('#cv');if(!cv||cv.offsetParent===null||!CUR.all)return;render3D(cv,CUR.all,VIEW,$('#hideDoor').checked,OPEN_T)}
+function setDoors(open){OPEN_GOAL=open?1:0;const b=$('#btnDoors');if(b)b.textContent=open?'문 닫기':'문 열기';
+ const reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+ if(reduce){OPEN_T=OPEN_GOAL;draw3D();return}
+ cancelAnimationFrame(openRaf);let last=performance.now();
+ const step=now=>{const dt=(now-last)/650;last=now;OPEN_T=OPEN_GOAL>OPEN_T?Math.min(OPEN_GOAL,OPEN_T+dt):Math.max(OPEN_GOAL,OPEN_T-dt);draw3D();if(OPEN_T!==OPEN_GOAL)openRaf=requestAnimationFrame(step)};
+ openRaf=requestAnimationFrame(step)}
+(function(){const cv=$('#cv');let drag=null;
+ cv.addEventListener('contextmenu',e=>e.preventDefault());
+ cv.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,pan:e.shiftKey||e.button===2};cv.setPointerCapture(e.pointerId)});
+ cv.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;drag.x=e.clientX;drag.y=e.clientY;
+  if(drag.pan){VIEW.px+=dx;VIEW.py+=dy}else{VIEW.yaw+=dx*0.01;VIEW.pitch=Math.max(-0.2,Math.min(1.5,VIEW.pitch+dy*0.01))}draw3D()});
+ cv.addEventListener('pointerup',()=>drag=null);
+ cv.addEventListener('wheel',e=>{e.preventDefault();zoom(e.deltaY<0?1.1:1/1.1)},{passive:false});
+ window.addEventListener('resize',draw3D);
+})();
+
+/* ---------- 파일 저장 ---------- */
+function fname(ext){return `더빌드탑_${(ST.project.name||'가구').replace(/[\\/:*?"<>|\s]+/g,'_')}_${ST.project.date||today()}.${ext}`}
+let DLS=null;
+async function dl(name,blob){
+ if(DLS){try{await DLS.save({filename:name,data:blob});toast('저장했습니다: '+name)}catch(e){if(e&&e.code!=='declined')toast(e&&e.code==='host_unavailable'?'이 앱에서는 파일 저장이 안 됩니다. 브라우저나 PC에서 열어 주세요.':'이 화면에서는 파일을 저장할 수 없습니다.')}return}
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500)}
+function saveProject(){dl(fname('json'),new Blob([JSON.stringify(ST,null,1)],{type:'application/json'}))}
+function loadProject(inp){const f=inp.files[0];if(!f)return;f.text().then(t=>{try{const d=JSON.parse(t);if(!d.cabs)throw 0;ST=d;normalize();bindForm();renderCabs();update()}catch(e){toast('프로젝트 파일을 읽지 못했습니다.')}});inp.value=''}
+function newProject(){if(!confirm('지금 내용을 지우고 샘플로 새로 시작할까요? (먼저 "프로젝트 저장"을 권합니다)'))return;ST=defaults();bindForm();renderCabs();update()}
+
+/* --- XLSX (압축 없는 zip) --- */
+const CRC=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+function crc32(u){let c=0xFFFFFFFF;for(let i=0;i<u.length;i++)c=CRC[(c^u[i])&255]^(c>>>8);return (c^0xFFFFFFFF)>>>0}
+function zip(files){const enc=new TextEncoder();const parts=[],cd=[];let off=0;
+ files.forEach(([name,str])=>{const nb=enc.encode(name),data=enc.encode(str),crc=crc32(data);
+  const h=new DataView(new ArrayBuffer(30));h.setUint32(0,0x04034b50,true);h.setUint16(4,20,true);h.setUint16(6,0x0800,true);h.setUint32(14,crc,true);h.setUint32(18,data.length,true);h.setUint32(22,data.length,true);h.setUint16(26,nb.length,true);
+  parts.push(new Uint8Array(h.buffer),nb,data);
+  const c=new DataView(new ArrayBuffer(46));c.setUint32(0,0x02014b50,true);c.setUint16(4,20,true);c.setUint16(6,20,true);c.setUint16(8,0x0800,true);c.setUint32(16,crc,true);c.setUint32(20,data.length,true);c.setUint32(24,data.length,true);c.setUint16(28,nb.length,true);c.setUint32(42,off,true);
+  cd.push(new Uint8Array(c.buffer),nb);off+=30+nb.length+data.length});
+ const cdl=cd.reduce((a,b)=>a+b.length,0);const e=new DataView(new ArrayBuffer(22));e.setUint32(0,0x06054b50,true);e.setUint16(8,files.length,true);e.setUint16(10,files.length,true);e.setUint32(12,cdl,true);e.setUint32(16,off,true);
+ return new Blob([...parts,...cd,new Uint8Array(e.buffer)],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'})}
+function xe(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function colName(i){let s='';i++;while(i){const m=(i-1)%26;s=String.fromCharCode(65+m)+s;i=(i-1-m)/26}return s}
+function sheetXML(rows,widths){
+ let x='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews>';
+ if(widths)x+='<cols>'+widths.map((w,i)=>`<col min="${i+1}" max="${i+1}" width="${w}" customWidth="1"/>`).join('')+'</cols>';
+ x+='<sheetData>';
+ rows.forEach((r,ri)=>{x+=`<row r="${ri+1}">`;r.forEach((v,ci)=>{if(v===''||v==null)return;const ref=colName(ci)+(ri+1),s=ri===0?' s="1"':'';
+  x+=typeof v==='number'?`<c r="${ref}"${s}><v>${v}</v></c>`:`<c r="${ref}" t="inlineStr"${s}><is><t xml:space="preserve">${xe(v)}</t></is></c>`});x+='</row>'});
+ return x+'</sheetData></worksheet>'}
+function exportXLSX(){dl(fname('xlsx'),xlsxBlob())}
+function xlsxBlob(){
+ const S=ST.set,pj=ST.project;
+ const s1=[['No','가구','부재명','자재','길이(mm)','폭(mm)','두께(mm)','수량','엣지','엣지길이(m)','결 고정','비고']];
+ CUR.rows.forEach((r,i)=>s1.push([i+1,r.cab,r.name,matName(r.mat),r.L,r.W,r.T,r.q,edgeTxt(r),+(edgeLen(r)*r.q/1000).toFixed(2),r.grain&&S.grain?'고정':'',r.note||'']));
+ const s2=[['자재','두께(mm)','원장 크기','필요 원장(장)','부재 수','평균 사용률(%)']];
+ Object.values(CUR.N).forEach(g=>{const n=g.sheets.length;s2.push([matName(g.mat),g.T,`${S.sheetL}×${S.sheetW}`,n,g.sheets.reduce((a,s)=>a+s.placed.length,0),n?+(g.sheets.reduce((a,s)=>a+s.use,0)/n*100).toFixed(1):0])});
+ s2.push([]);s2.push(['엣지(테두리) 합계(m)','','','',+(CUR.P.reduce((a,p)=>a+edgeLen(p),0)/1000).toFixed(2)]);
+ s2.push(['톱날 두께(mm)','','','',+S.kerf]);s2.push(['원장 테두리 여유(mm)','','','',+S.trim]);
+ const s3=[['자재','두께','원장 번호','가구','부재명','X(mm)','Y(mm)','가로(mm)','세로(mm)','회전']];
+ Object.values(CUR.N).forEach(g=>g.sheets.forEach((sh,i)=>sh.placed.forEach(q=>s3.push([matName(g.mat),g.T,i+1,q.p.cab,q.p.name,q.x,q.y,q.w,q.h,q.r?'회전':'']))));
+ const xs=layout();
+ const s4=[['No','가구명','종류','폭','높이','깊이','설치높이','배치 X','문','서랍','선반','걸레받이','가공 메모']];
+ ST.cabs.forEach((c,i)=>s4.push([i+1,c.name,c.type,+c.w,+c.h,+c.d,+c.elev,xs[i],+c.doors,+c.drawers,+c.shelves,c.kick?'있음':'',cabNote(c)]));
+ s4.push([]);s4.push(['주방 브랜드',brandTxt()]);s4.push(['현장명',pj.name]);s4.push(['고객명',pj.client]);s4.push(['작성일',pj.date]);s4.push(['메모',pj.memo]);s4.push(['작성','더빌드탑 · 상담 010-5467-9349']);
+ const SH=[['부재리스트',s1,[6,14,16,18,10,10,9,7,12,11,8,22]],['원장요약',s2,[22,9,14,13,9,14]],['재단좌표',s3,[18,7,9,14,14,9,9,10,10,7]],['가구목록',s4,[6,16,12,8,8,8,10,9,6,6,6,9,60]]];
+ const files=[
+  ['[Content_Types].xml','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>'+SH.map((s,i)=>`<Override PartName="/xl/worksheets/sheet${i+1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join('')+'</Types>'],
+  ['_rels/.rels','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>'],
+  ['xl/workbook.xml','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets>'+SH.map((s,i)=>`<sheet name="${s[0]}" sheetId="${i+1}" r:id="rId${i+1}"/>`).join('')+'</sheets></workbook>'],
+  ['xl/_rels/workbook.xml.rels','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'+SH.map((s,i)=>`<Relationship Id="rId${i+1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet${i+1}.xml"/>`).join('')+`<Relationship Id="rId${SH.length+1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>`],
+  ['xl/styles.xml','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><fonts count="2"><font><sz val="11"/><name val="맑은 고딕"/></font><font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="맑은 고딕"/></font></fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF1F1E1C"/></patternFill></fill></fills><borders count="1"><border/></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="2"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1"/></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>'],
+  ...SH.map((s,i)=>[`xl/worksheets/sheet${i+1}.xml`,sheetXML(s[1],s[2])])
+ ];
+ return zip(files);
+}
+
+/* --- 스케치업용 COLLADA (.dae) --- */
+function exportDAE(){dl(fname('dae'),daeBlob())}
+function daeBlob(){
+ const mats={body:'몸통',door:'문',back:'뒷판',box:'서랍',kick:'걸레받이',app:'가전_참고',appl:'가전_참고_스테인리스',sink:'씽크볼_참고'};
+ const rgb=h=>{const n=parseInt(h.slice(1),16);return [(n>>16)/255,((n>>8)&255)/255,(n&255)/255].map(v=>v.toFixed(3)).join(' ')};
+ let geo='',nodes='';
+ CUR.all.forEach((p,i)=>{const b=p.box;
+  const V=[];for(let k=0;k<8;k++)V.push(b[k&1?3:0],b[k&2?4:1],b[k&4?5:2]);
+  const T=[0,2,3,0,3,1, 4,5,7,4,7,6, 0,1,5,0,5,4, 2,6,7,2,7,3, 0,4,6,0,6,2, 1,3,7,1,7,5];
+  geo+=`<geometry id="g${i}"><mesh><source id="g${i}p"><float_array id="g${i}pa" count="24">${V.map(v=>+v.toFixed(2)).join(' ')}</float_array><technique_common><accessor source="#g${i}pa" count="8" stride="3"><param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/></accessor></technique_common></source><vertices id="g${i}v"><input semantic="POSITION" source="#g${i}p"/></vertices><triangles count="12" material="m"><input semantic="VERTEX" source="#g${i}v" offset="0"/><p>${T.join(' ')}</p></triangles></mesh></geometry>`;
+  nodes+=`<node id="n${i}" name="${xe(p.cab+'_'+p.name+'_'+p.L+'x'+p.W)}"><instance_geometry url="#g${i}"><bind_material><technique_common><instance_material symbol="m" target="#mat_${p.kind}"/></technique_common></bind_material></instance_geometry></node>`;
+ });
+ const kinds=Object.keys(mats);
+ const dae=`<?xml version="1.0" encoding="utf-8"?>
+<COLLADA xmlns="http://www.collada.org/2005/11/COLLADASchema" version="1.4.1">
+<asset><contributor><authoring_tool>더빌드탑 가구 설계</authoring_tool></contributor><unit name="millimeter" meter="0.001"/><up_axis>Z_UP</up_axis></asset>
+<library_effects>${kinds.map(k=>`<effect id="fx_${k}"><profile_COMMON><technique sid="t"><lambert><diffuse><color>${rgb(COL[k])} 1</color></diffuse></lambert></technique></profile_COMMON></effect>`).join('')}</library_effects>
+<library_materials>${kinds.map(k=>`<material id="mat_${k}" name="${mats[k]}"><instance_effect url="#fx_${k}"/></material>`).join('')}</library_materials>
+<library_geometries>${geo}</library_geometries>
+<library_visual_scenes><visual_scene id="s" name="${xe(ST.project.name||'가구')}">${nodes}</visual_scene></library_visual_scenes>
+<scene><instance_visual_scene url="#s"/></scene>
+</COLLADA>`;
+ return new Blob([dae],{type:'model/vnd.collada+xml'});
+}
+
+
+/* --- PDF 직접 만들기 (A4 가로) --- */
+const PW=1754,PH=1240,PM=70,PTOP=PM+145;
+function pgNew(title,right){const c=document.createElement('canvas');c.width=PW;c.height=PH;const x=c.getContext('2d');
+ x.fillStyle='#fff';x.fillRect(0,0,PW,PH);x.textBaseline='middle';const pj=ST.project;
+ x.strokeStyle='#1F1E1C';x.lineWidth=2;x.strokeRect(PM,PM,PW-2*PM,56);
+ x.fillStyle='#1F1E1C';x.font='bold 26px sans-serif';x.fillText('더빌드탑 가구 설계',PM+16,PM+28);
+ x.font='21px sans-serif';x.textAlign='right';
+ x.fillText(`현장: ${pj.name||'-'}${pj.client?'  ·  고객: '+pj.client:''}   |   작성일 ${pj.date||''}   |   상담 010-5467-9349`,PW-PM-16,PM+28);
+ x.textAlign='left';x.font='bold 30px sans-serif';x.fillText(title,PM,PM+100);
+ x.textAlign='right';x.font='22px sans-serif';x.fillStyle='#6B655C';x.fillText(right||'',PW-PM,PM+100);x.textAlign='left';
+ x.fillStyle='#1F1E1C';x.fillRect(PM,PM+122,PW-2*PM,3);return {c,x};}
+function pgTable(pages,title,right,cols,rows,startPage,startY,rowH){
+ rowH=rowH||30;const tw=PW-2*PM,ws=cols.map(c=>c.w),sw=ws.reduce((a,b)=>a+b,0);cols=cols.map(c=>({...c,w:c.w/sw*tw}));
+ let pg=startPage,y=startY,i=0;
+ const head=()=>{const x=pg.x;let xx=PM;x.fillStyle='#F2EEE6';x.fillRect(PM,y,tw,rowH);x.fillStyle='#1F1E1C';x.font='bold 19px sans-serif';
+  cols.forEach(c=>{x.textAlign=c.r?'right':'left';x.fillText(c.t,c.r?xx+c.w-8:xx+8,y+rowH/2);xx+=c.w});x.textAlign='left';y+=rowH};
+ if(!pg){pg=pgNew(title,right);pages.push(pg);y=PTOP}
+ head();
+ for(;i<rows.length;i++){
+  if(y+rowH>PH-PM){pg=pgNew(title+' (이어서)',right);pages.push(pg);y=PTOP;head()}
+  const x=pg.x,r=rows[i];
+  if(r.grp){x.fillStyle='#FBF8F2';x.fillRect(PM,y,tw,rowH);x.fillStyle='#8A6A3A';x.font='bold 19px sans-serif';x.fillText(r.grp,PM+8,y+rowH/2)}
+  else{let xx=PM;x.fillStyle='#1F1E1C';x.font='18px sans-serif';
+   r.forEach((v,k)=>{const c=cols[k];x.textAlign=c.r?'right':'left';let t=String(v);
+    while(t.length>1&&x.measureText(t).width>c.w-12)t=t.slice(0,-1);
+    x.fillText(t,c.r?xx+c.w-8:xx+8,y+rowH/2);xx+=c.w});x.textAlign='left'}
+  x.strokeStyle='#E2DCD1';x.lineWidth=1;x.beginPath();x.moveTo(PM,y+rowH);x.lineTo(PW-PM,y+rowH);x.stroke();y+=rowH;
+ }
+ return {pg,y};
+}
+function buildPdfPages(){
+ const pages=[],S=ST.set;
+ const p1=pgNew('1. 가구 구성 · 3D',isCust()?`가구 ${ST.cabs.length}개`:`가구 ${ST.cabs.length}개 · 부재 ${CUR.P.length}개`);pages.push(p1);
+ const off=document.createElement('canvas');off.width=PW-2*PM;off.height=520;
+ render3D(off,CUR.all,{yaw:-0.6,pitch:0.42,zoom:1.25,px:0,py:0},false);
+ p1.x.drawImage(off,PM,PTOP);
+ const nest=Object.values(CUR.N).map(g=>`${matName(g.mat)} ${g.T}T ${g.sheets.length}장(${g.sheets.length?(g.sheets.reduce((a,s)=>a+s.use,0)/g.sheets.length*100).toFixed(0):0}%)`).join('   ·   ');
+ p1.x.font='bold 21px sans-serif';p1.x.fillStyle='#1F1E1C';
+ p1.x.fillText(`주방: ${brandTxt()}`,PM,PTOP+552);
+ if(!isCust())p1.x.fillText(`원장: ${nest}   ·   엣지 합계 ${(CUR.P.reduce((a,p)=>a+edgeLen(p),0)/1000).toFixed(1)} m`,PM,PTOP+585);
+ const cc=[{t:'No',w:5},{t:'가구명',w:18},{t:'종류',w:12},{t:'폭',w:8,r:1},{t:'높이',w:8,r:1},{t:'깊이',w:8,r:1},{t:'설치높이',w:10,r:1},{t:'문',w:6,r:1},{t:'서랍',w:6,r:1},{t:'선반',w:6,r:1},{t:'걸레받이',w:9}];
+ let tr=pgTable(pages,'1. 가구 구성 · 3D','',cc,ST.cabs.map((c,i)=>[i+1,c.name,c.type,c.w,c.h,c.d,c.elev,c.doors,c.drawers,c.shelves,c.kick?'있음':'-']),p1,PTOP+615,30);
+ const notes=ST.cabs.filter(c=>cabNote(c)).map(c=>`· ${c.name}: ${cabNote(c)}`);
+ if(notes.length){let pg=tr.pg,y=tr.y+16;
+  notes.forEach(n=>{if(y+30>PH-PM){pg=pgNew('1. 가구 구성 · 가공 메모','');pages.push(pg);y=PTOP}
+   pg.x.fillStyle='#8A6A3A';pg.x.font='19px sans-serif';pg.x.textAlign='left';pg.x.fillText(n,PM,y+12);y+=30});}
+ if(isCust()){pages.forEach((p,i)=>{p.x.fillStyle='#6B655C';p.x.font='18px sans-serif';p.x.textAlign='right';p.x.fillText(`${i+1} / ${pages.length}`,PW-PM,PH-PM/2);p.x.textAlign='left'});return pages.map(p=>p.c)}
+ const lc=[{t:'No',w:5},{t:'부재명',w:16},{t:'자재',w:20},{t:'길이',w:8,r:1},{t:'폭',w:8,r:1},{t:'두께',w:7,r:1},{t:'수량',w:7,r:1},{t:'엣지',w:11},{t:'엣지(m)',w:8,r:1},{t:'결',w:5},{t:'비고',w:14}];
+ const rows=[];let last='',no=0;
+ CUR.rows.forEach(r=>{if(r.cabId!==last){last=r.cabId;rows.push({grp:r.cab})}
+  rows.push([++no,r.name,matName(r.mat),r.L,r.W,r.T,r.q,edgeTxt(r),(edgeLen(r)*r.q/1000).toFixed(2),r.grain&&S.grain?'고정':'-',r.note||''])});
+ pgTable(pages,'2. 부재 리스트',`몸통 ${S.tb}T · 문 ${S.td}T · 뒷판 ${S.tk}T`,lc,rows,null,0,30);
+ Object.values(CUR.N).forEach(g=>g.sheets.forEach((sh,i)=>{
+  const p=pgNew(`3. 원장 재단도 — ${matName(g.mat)} ${g.T}T (${i+1}/${g.sheets.length})`,`${S.sheetL}×${S.sheetW} · 톱날 ${S.kerf} · 사용률 ${(sh.use*100).toFixed(0)}%`);pages.push(p);
+  const x=p.x,aw=PW-2*PM,ah=PH-PTOP-PM-30,k=Math.min(aw/S.sheetL,ah/S.sheetW),ox=PM+(aw-S.sheetL*k)/2,oy=PTOP+20;
+  x.fillStyle='#fff';x.strokeStyle='#1F1E1C';x.lineWidth=3;x.strokeRect(ox,oy,S.sheetL*k,S.sheetW*k);
+  x.setLineDash([10,8]);x.strokeStyle='#bbb';x.lineWidth=1;x.strokeRect(ox+S.trim*k,oy+S.trim*k,(S.sheetL-2*S.trim)*k,(S.sheetW-2*S.trim)*k);x.setLineDash([]);
+  const fill={body:'#F1EBDF',door:'#E6D3BC',back:'#E9E4DA'}[g.mat];x.textAlign='center';
+  sh.placed.forEach(q=>{const rx=ox+q.x*k,ry=oy+q.y*k,rw=q.w*k,rh=q.h*k;
+   x.fillStyle=fill;x.fillRect(rx,ry,rw,rh);x.strokeStyle='#6B5230';x.lineWidth=2;x.strokeRect(rx,ry,rw,rh);
+   const len=q.r?q.p.W:q.p.L,wid=q.r?q.p.L:q.p.W,fs=Math.max(13,Math.min(24,Math.min(rw,rh)/4));
+   x.fillStyle='#1F1E1C';x.font=`${fs}px sans-serif`;
+   if(rw>70&&rh>36){x.fillText(`${q.p.cab} ${q.p.name}`,rx+rw/2,ry+rh/2-fs*.6,rw-6);x.fillStyle='#6B5230';x.font=`bold ${fs}px sans-serif`;x.fillText(`${len}×${wid}${q.r?' (회전)':''}`,rx+rw/2,ry+rh/2+fs*.7,rw-6)}
+   else x.fillText(`${len}×${wid}`,rx+rw/2,ry+rh/2,rw-4)});
+  x.textAlign='left';
+ }));
+ pages.forEach((p,i)=>{p.x.fillStyle='#6B655C';p.x.font='18px sans-serif';p.x.textAlign='right';p.x.fillText(`${i+1} / ${pages.length}`,PW-PM,PH-PM/2);p.x.textAlign='left'});
+ return pages.map(p=>p.c);
+}
+function canvasJpeg(c){return new Promise(r=>c.toBlob(b=>b.arrayBuffer().then(a=>r(new Uint8Array(a))),'image/jpeg',0.9))}
+async function pdfBlob(){
+ const pages=buildPdfPages(),enc=new TextEncoder(),chunks=[],offs=[];let off=0;
+ const push=u=>{chunks.push(u);off+=u.length},s=t=>push(enc.encode(t));
+ const obj=async(id,body)=>{offs[id]=off;s(`${id} 0 obj\n`);await body();s('\nendobj\n')};
+ s('%PDF-1.4\n');push(new Uint8Array([37,226,227,207,211,10]));
+ const n=pages.length,total=3+3*n;
+ await obj(1,()=>s('<< /Type /Catalog /Pages 2 0 R >>'));
+ await obj(2,()=>s(`<< /Type /Pages /Count ${n} /Kids [${pages.map((_,i)=>`${3+3*i} 0 R`).join(' ')}] >>`));
+ for(let i=0;i<n;i++){const id=3+3*i,jpg=await canvasJpeg(pages[i]),cs='q 842 0 0 595 0 0 cm /Im0 Do Q';
+  await obj(id,()=>s(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 842 595] /Resources << /XObject << /Im0 ${id+2} 0 R >> >> /Contents ${id+1} 0 R >>`));
+  await obj(id+1,()=>s(`<< /Length ${cs.length} >>\nstream\n${cs}\nendstream`));
+  await obj(id+2,()=>{s(`<< /Type /XObject /Subtype /Image /Width ${PW} /Height ${PH} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${jpg.length} >>\nstream\n`);push(jpg);s('\nendstream')});
+ }
+ const xref=off;s(`xref\n0 ${total}\n0000000000 65535 f \n`);
+ for(let i=1;i<total;i++)s(String(offs[i]).padStart(10,'0')+' 00000 n \n');
+ s(`trailer\n<< /Size ${total} /Root 1 0 R >>\nstartxref\n${xref}\n%%EOF`);
+ return new Blob(chunks,{type:'application/pdf'});
+}
+async function exportPDF(){dl(fname('pdf'),await pdfBlob())}
+
+/* --- 카톡으로 보내기 (휴대폰 공유창 → 카카오톡 → 나와의 채팅) --- */
+async function shareKakao(){
+ const all=[new File([xlsxBlob()],fname('xlsx'),{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}),
+  new File([await pdfBlob()],fname('pdf'),{type:'application/pdf'}),
+  new File([daeBlob()],fname('dae'),{type:'model/vnd.collada+xml'})];
+ const text=`[더빌드탑] ${ST.project.name||'가구'} — 엑셀 · PDF · 스케치업(.dae)`;
+ const can=fs=>{try{return !!(navigator.canShare&&navigator.canShare({files:fs}))}catch(e){return false}};
+ if(can(all)){try{await navigator.share({files:all,title:text,text});return}catch(e){if(e&&e.name==='AbortError')return}}
+ const pdfOnly=all.filter(f=>f.name.endsWith('.pdf'));
+ if(can(pdfOnly)){
+  all.filter(f=>!f.name.endsWith('.pdf')).forEach(f=>dl(f.name,f));
+  try{await navigator.share({files:pdfOnly,title:text,text});}catch(e){}
+  alert('이 휴대폰 브라우저는 엑셀·DAE 파일을 바로 공유하지 못해 PDF만 공유창으로 보냈습니다.\n엑셀·DAE는 휴대폰 "다운로드" 폴더에 저장됐으니, 카카오톡 나와의 채팅에서 + → 파일로 보내 주세요.');
+  return;
+ }
+ all.forEach((f,i)=>setTimeout(()=>dl(f.name,f),i*400));
+ alert('PC에서는 공유창이 없어 파일 3개(엑셀·PDF·DAE)를 내려받았습니다.\n카카오톡 PC의 "나와의 채팅" 창에 3개 파일을 끌어다 놓으면 휴대폰에서도 바로 볼 수 있습니다.');
+}
+
+/* --- 인쇄 --- */
+function buildPrint(){
+ const pj=ST.project,S=ST.set;
+ const off=document.createElement('canvas');off.width=1500;off.height=820;
+ render3D(off,CUR.all,{yaw:-0.6,pitch:0.42,zoom:1,px:0,py:0},false);
+ const img=off.toDataURL('image/png');
+ const tb=`<div class="tb"><b>더빌드탑 가구 설계</b><span>${esc(brandTxt())}</span><span>현장: ${esc(pj.name)}${pj.client?' · 고객: '+esc(pj.client):''}</span><span>작성일 ${esc(pj.date)}</span><span>상담 010-5467-9349</span></div>`;
+ const xs=layout();
+ let h=`<div class="pg">${tb}<h2><span>1. 가구 구성 · 3D</span><span>가구 ${ST.cabs.length}개 · 부재 ${CUR.P.length}개</span></h2>
+  <img src="${img}" style="width:100%;max-height:115mm;object-fit:contain">
+  <table><thead><tr><th>No</th><th>가구명</th><th>종류</th><th class="n">폭</th><th class="n">높이</th><th class="n">깊이</th><th class="n">설치높이</th><th class="n">문</th><th class="n">서랍</th><th class="n">선반</th></tr></thead><tbody>
+  ${ST.cabs.map((c,i)=>`<tr><td>${i+1}</td><td>${esc(c.name)}</td><td>${c.type}</td><td class="n">${c.w}</td><td class="n">${c.h}</td><td class="n">${c.d}</td><td class="n">${c.elev}</td><td class="n">${c.doors}</td><td class="n">${c.drawers}</td><td class="n">${c.shelves}</td></tr>`).join('')}</tbody></table>
+  ${ST.cabs.filter(c=>cabNote(c)).map(c=>`<p style="margin:2px 0;color:#8A6A3A">· ${esc(c.name)}: ${esc(cabNote(c))}</p>`).join('')}
+  ${pj.memo?`<p>메모: ${esc(pj.memo)}</p>`:''}</div>`;
+ h+=`<div class="pg">${tb}<h2><span>2. 부재 리스트</span><span>몸통 ${S.tb}T · 문 ${S.td}T · 뒷판 ${S.tk}T</span></h2>${$('#listTbl').innerHTML}
+  <h2 style="margin-top:10px"><span>원장 요약</span><span></span></h2><table><thead><tr><th>자재</th><th class="n">두께</th><th class="n">원장(장)</th><th class="n">평균 사용률</th></tr></thead><tbody>
+  ${Object.values(CUR.N).map(g=>`<tr><td>${esc(matName(g.mat))}</td><td class="n">${g.T}</td><td class="n">${g.sheets.length}</td><td class="n">${g.sheets.length?(g.sheets.reduce((a,s)=>a+s.use,0)/g.sheets.length*100).toFixed(0):0}%</td></tr>`).join('')}
+  <tr><td>엣지(테두리) 합계</td><td></td><td class="n" colspan="2">${(CUR.P.reduce((a,p)=>a+edgeLen(p),0)/1000).toFixed(1)} m</td></tr></tbody></table></div>`;
+ Object.values(CUR.N).forEach(g=>g.sheets.forEach((sh,i)=>{
+  h+=`<div class="pg">${tb}<h2><span>3. 원장 재단도 — ${esc(matName(g.mat))} ${g.T}T (${i+1}/${g.sheets.length})</span><span>${S.sheetL}×${S.sheetW} · 톱날 ${S.kerf} · 사용률 ${(sh.use*100).toFixed(0)}%</span></h2>${sheetSVG(sh,g.mat)}</div>`}));
+ $('#print').innerHTML=h;
+}
+function doPrint(){buildPrint();setTimeout(()=>window.print(),300)}
+window.addEventListener('beforeprint',()=>{if(!$('#print').innerHTML)buildPrint()});
+
+normalize();bindForm();renderCabs();
+
+/* ---------- 고객별 링크 (로그인 없이, 고객마다 따로, 끊을 수 있음) ---------- */
+const BASE_URL='https://thebuildtop.github.io/go.html';
+document.body.classList.add('cust','booting');
+let AR=null,DB=null,USR=null,IS_OWNER=false,PREVIEW_CUST=false,MODE='boot';
+let PUB={grants:[]};try{PUB=JSON.parse(document.getElementById('tbtData').textContent)||PUB}catch(e){}
+if(!Array.isArray(PUB.grants))PUB.grants=[];
+let PROJECTS=[],GRANTS=[],CUR_PID=null,BASE='',DIRTY=false,BUSY=false,CUST_KEY=null,CUST_SAVED=null;
+function isCust(){return MODE!=='owner'||PREVIEW_CUST}
+function applyMode(){document.body.classList.toggle('cust',isCust());document.body.classList.remove('booting');$('#btnModeBack').hidden=!(MODE==='owner'&&PREVIEW_CUST);
+ const t=document.querySelector('#tabs button.on');if(isCust()&&t&&t.dataset.t!=='v3d')document.querySelector('#tabs [data-t=v3d]').click();draw3D();renderStatus()}
+let toastT=null;
+function toast(m){const t=$('#toast');t.textContent=m;t.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>t.hidden=true,3600)}
+function fmtTime(iso){try{const d=new Date(iso);return `${d.getMonth()+1}/${d.getDate()} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`}catch(e){return ''}}
+function sget(k){try{return localStorage.getItem(k)}catch(e){return null}}
+function sset(k,v){try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}}
+function draftKey(){return MODE==='owner'?'tbt_odraft_'+CUR_PID:'tbt_draft_'+CUST_KEY}
+function markDirty(){if(MODE==='boot'||(!CUR_PID&&!CUST_KEY))return;const js=JSON.stringify(ST);DIRTY=js!==BASE;sset(draftKey(),DIRTY?js:null);renderStatus()}
+function renderStatus(){
+ const st=$('#shareStatus');if(!st)return;st.innerHTML='';
+ $('#btnSave').disabled=MODE!=='owner'||BUSY||!CUR_PID;$('#btnSave').textContent=BUSY?'처리 중…':'저장';
+ $('#btnRevert').hidden=!DIRTY;
+ if(DIRTY){const b=document.createElement('b');b.textContent=MODE==='owner'?'저장 안 한 변경 있음':'고친 내용이 이 기기에만 있습니다';st.append(b,' · ')}
+ if(MODE==='owner'){const p=PROJECTS.find(x=>x.id===CUR_PID);st.append(p&&p.savedAt?`저장 ${fmtTime(p.savedAt)}`:'')}
+ else if(CUST_SAVED)st.append(`대표님 설계 ${fmtTime(CUST_SAVED)}`);
+}
+function loadState(st,base){ST=JSON.parse(JSON.stringify(st));normalize();BASE=base!=null?base:JSON.stringify(ST);bindForm();renderCabs();update()}
+function baseOf(state){ST=JSON.parse(JSON.stringify(state));normalize();return JSON.stringify(ST)}
+/* 암호화: 고객 링크의 열쇠가 있어야만 그 고객 설계가 열립니다 */
+const enc=new TextEncoder(),dec=new TextDecoder();
+function b64(u){let s='';for(let i=0;i<u.length;i+=0x8000)s+=String.fromCharCode.apply(null,u.subarray(i,i+0x8000));return btoa(s)}
+function ub64(t){const s=atob(t),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return u}
+async function sha(str){return new Uint8Array(await crypto.subtle.digest('SHA-256',enc.encode(str)))}
+async function tokenId(tok){return Array.from((await sha('tbt-id:'+tok)).slice(0,16),x=>x.toString(16).padStart(2,'0')).join('')}
+async function tokenKey(tok){return crypto.subtle.importKey('raw',await sha('tbt-key:'+tok),'AES-GCM',false,['encrypt','decrypt'])}
+async function seal(tok,obj){const iv=crypto.getRandomValues(new Uint8Array(12));const ct=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},await tokenKey(tok),enc.encode(JSON.stringify(obj))));return {h:await tokenId(tok),iv:b64(iv),ct:b64(ct)}}
+async function unseal(tok,g){const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:ub64(g.iv)},await tokenKey(tok),ub64(g.ct));return JSON.parse(dec.decode(pt))}
+function newToken(){const a='abcdefghijkmnpqrstuvwxyz23456789',r=crypto.getRandomValues(new Uint8Array(24));return Array.from(r,x=>a[x%a.length]).join('')}
+function linkOf(tok){return BASE_URL+'#c-'+tok}
+/* 설계 코드 (고객 → 대표) */
+function b64u(bytes){return b64(bytes).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
+function unb64u(t){t=t.replace(/-/g,'+').replace(/_/g,'/');while(t.length%4)t+='=';return ub64(t)}
+async function streamBytes(bytes,ts){return new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(ts)).arrayBuffer())}
+async function encodeState(){const raw=enc.encode(JSON.stringify(ST));
+ try{if(typeof CompressionStream==='function')return 'TBT1.'+b64u(await streamBytes(raw,new CompressionStream('deflate-raw')))}catch(e){}
+ return 'TBT0.'+b64u(raw)}
+async function decodeCode(txt){const m=String(txt).replace(/\s+/g,'').match(/TBT([01])\.([A-Za-z0-9_-]+)/);if(!m)throw new Error('code');
+ let bytes=unb64u(m[2]);if(m[1]==='1')bytes=await streamBytes(bytes,new DecompressionStream('deflate-raw'));
+ const st=JSON.parse(dec.decode(bytes));if(!st||!Array.isArray(st.cabs))throw new Error('state');return st}
+function changeText(){
+ const L=[`[더빌드탑 주방 설계] ${ST.project.name||''}`,`주방: ${brandTxt()}`];
+ ST.cabs.forEach((c,i)=>{let t=`${i+1}. ${c.name} (${c.type}) 폭${c.w}×높이${c.h}×깊이${c.d}`;
+  if(c.doors)t+=` · 문${c.doors}`;if(c.drawers)t+=` · 서랍${c.drawers}`;if(c.shelves)t+=` · 선반${c.shelves}`;
+  const n=cabNote(c);if(n)t+=`\n   - ${n}`;L.push(t)});
+ return L.join('\n');
+}
+async function copyText(txt,ok,box){
+ try{await navigator.clipboard.writeText(txt);toast(ok);return}catch(e){}
+ const ta=box||$('#copyBox');ta.hidden=false;ta.value=txt;ta.focus();ta.select();
+ try{if(document.execCommand('copy')){toast(ok);return}}catch(e){}
+ toast('아래 칸의 글을 길게 눌러 전체 선택 후 복사해 주세요.');
+}
+/* ---- 고객 화면 ---- */
+async function startCustomer(){
+ MODE='cust';
+ const m=location.hash.match(/^#c-([a-z0-9]{16,40})$/);
+ const g=m&&PUB.grants.find(x=>x.h)?await (async()=>{const id=await tokenId(m[1]);return PUB.grants.find(x=>x.h===id)})():null;
+ if(!m||!g){showNoAccess();return}
+ try{const d=await unseal(m[1],g);CUST_KEY=g.h;CUST_SAVED=d.savedAt;
+   const baseJS=baseOf(d.state);const dr=sget('tbt_draft_'+g.h);let st=ST;if(dr){try{st=JSON.parse(dr)}catch(e){}}
+   loadState(st,baseJS);$('#projName').textContent=d.name||ST.project.name||'';applyMode()}
+ catch(e){showNoAccess()}
+}
+function showNoAccess(){MODE='none';document.body.classList.remove('booting');document.body.classList.add('noaccess');$('#noAccess').hidden=false}
+/* ---- 대표님 화면 ---- */
+function renderProjSel(){
+ const sel=$('#projSel');sel.innerHTML='';
+ if(!PROJECTS.length){const o=document.createElement('option');o.textContent='현장이 없습니다';sel.append(o);return}
+ PROJECTS.forEach(p=>{const o=document.createElement('option');o.value=p.id;o.textContent=p.name||'이름 없는 현장';if(p.id===CUR_PID)o.selected=true;sel.append(o)});
+}
+function renderGrants(){
+ const box=$('#grantList');if(!box)return;box.innerHTML='';
+ const list=GRANTS.filter(g=>g.pid===CUR_PID).sort((a,b)=>String(b.createdAt).localeCompare(String(a.createdAt)));
+ if(!list.length){const p=document.createElement('p');p.className='hint';p.textContent='아직 이 현장의 고객 링크가 없습니다.';box.append(p);return}
+ list.forEach(g=>{const row=document.createElement('div');row.className='grow';
+  const nm=document.createElement('div');nm.className='gname';const b=document.createElement('b');b.textContent=g.label||'고객';nm.append(b,document.createTextNode(' · '+fmtTime(g.createdAt)+' 발급'));
+  const live=PUB.grants.some(x=>x.h===g.h);if(!live){const w=document.createElement('span');w.className='warn';w.textContent=' (반영 대기)';nm.append(w)}
+  const c=document.createElement('button');c.className='btn mini';c.type='button';c.textContent='링크 복사';c.onclick=()=>copyText(linkOf(g.token),'링크를 복사했습니다. 카톡으로 이 고객님께만 보내 주세요.',$('#linkBox'));
+  const x=document.createElement('button');x.className='btn mini';x.type='button';x.textContent='링크 끊기';
+  x.onclick=()=>{if(x.dataset.sure!=='1'){x.dataset.sure='1';x.textContent='정말 끊기';setTimeout(()=>{x.dataset.sure='';x.textContent='링크 끊기'},3000);return}revokeGrant(g)};
+  const acts=document.createElement('div');acts.className='gacts';acts.append(c,x);row.append(nm,acts);box.append(row)});
+}
+function openProject(pid){
+ const p=PROJECTS.find(x=>x.id===pid);if(!p)return;
+ CUR_PID=pid;sset('tbt_pid',pid);
+ const baseJS=baseOf(p.state);const dr=sget('tbt_odraft_'+pid);let st=ST;if(dr){try{st=JSON.parse(dr)}catch(e){}}
+ loadState(st,baseJS);renderProjSel();renderGrants();renderStatus();
+}
+async function buildPub(){
+ const out=[];
+ for(const g of GRANTS){const p=PROJECTS.find(x=>x.id===g.pid);if(!p||!g.token)continue;
+  out.push(await seal(g.token,{name:p.name||'',state:p.state,savedAt:p.savedAt||''}))}
+ return {grants:out};
+}
+function regenerate(pub){
+ const data=JSON.stringify(pub).replace(/</g,'\\u003c');
+ const body=SRC_BODY.replace(/(<script type="application\/json" id="tbtData">)[\s\S]*?(<\/script>)/,(_,a,b)=>a+data+b);
+ return '<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style></head><body>'+body+'</body></html>';
+}
+async function publishPub(msg){
+ if(!AR){toast('이 화면에서는 고객 링크를 반영할 수 없습니다.');return false}
+ try{await AR.publish(regenerate(await buildPub()));if(msg)toast(msg);return true}
+ catch(e){toast(e&&e.code==='conflict'?'다른 곳에서 먼저 반영되어 새 내용으로 다시 열립니다.':'고객 링크에 반영하지 못했습니다. 잠시 뒤 다시 해 주세요.');return false}
+}
+async function withBusy(fn){if(BUSY)return;BUSY=true;renderStatus();try{await fn()}finally{BUSY=false;renderStatus()}}
+async function saveProj(){
+ const p=PROJECTS.find(x=>x.id===CUR_PID);if(!p)return;
+ const st=JSON.parse(JSON.stringify(ST)),now=new Date().toISOString(),name=ST.project.name||p.name||'이름 없는 현장';
+ await DB.doc('projects/'+CUR_PID).set({name,state:st,savedAt:now});
+ p.state=st;p.name=name;p.savedAt=now;BASE=JSON.stringify(ST);DIRTY=false;sset('tbt_odraft_'+CUR_PID,null);
+ if(GRANTS.some(g=>g.pid===CUR_PID))await publishPub('저장했습니다. 이 현장 고객 링크에도 반영됩니다.');else toast('저장했습니다.');
+}
+async function createGrant(){
+ const label=$('#grantLabel').value.trim()||'고객';
+ if(DIRTY)await saveProj();
+ const token=newToken(),h=await tokenId(token);
+ await DB.collection('grants').doc(h).set({pid:CUR_PID,label,token,h,createdAt:new Date().toISOString()});
+ GRANTS.push({pid:CUR_PID,label,token,h,createdAt:new Date().toISOString()});$('#grantLabel').value='';renderGrants();
+ await publishPub(`"${label}"님 링크를 만들었습니다. 화면이 새로 열리면 "링크 복사"를 눌러 카톡으로 보내 주세요.`);
+}
+async function revokeGrant(g){await withBusy(async()=>{
+ await DB.doc('grants/'+g.h).delete();GRANTS=GRANTS.filter(x=>x.h!==g.h);renderGrants();
+ await publishPub(`"${g.label}"님 링크를 끊었습니다. 이제 그 링크로는 설계가 보이지 않습니다.`)})}
+async function newProj(){await withBusy(async()=>{
+ const st=defaults();st.project.name='새 현장 '+(PROJECTS.length+1);const ref=DB.collection('projects').doc('p'+uid());
+ const now=new Date().toISOString();await ref.set({name:st.project.name,state:st,savedAt:now});
+ PROJECTS.push({id:ref.id,name:st.project.name,state:st,savedAt:now});openProject(ref.id);toast('새 현장을 만들었습니다. 현장명을 바꾸고 저장해 주세요.')})}
+async function delProj(btn){
+ if(PROJECTS.length<2){toast('현장이 하나뿐이라 지울 수 없습니다.');return}
+ if(btn.dataset.sure!=='1'){btn.dataset.sure='1';btn.textContent='정말 삭제';setTimeout(()=>{btn.dataset.sure='';btn.textContent='현장 삭제'},3000);return}
+ await withBusy(async()=>{const pid=CUR_PID,gs=GRANTS.filter(g=>g.pid===pid);
+  for(const g of gs)await DB.doc('grants/'+g.h).delete();await DB.doc('projects/'+pid).delete();
+  GRANTS=GRANTS.filter(g=>g.pid!==pid);PROJECTS=PROJECTS.filter(p=>p.id!==pid);sset('tbt_odraft_'+pid,null);
+  openProject(PROJECTS[0].id);if(gs.length)await publishPub('현장과 그 고객 링크를 모두 삭제했습니다.');else toast('현장을 삭제했습니다.')})}
+async function startOwner(){
+ MODE='owner';applyMode();
+ if(!DB){$('#shareStatus').textContent='저장하려면 claude.ai에 로그인한 상태로 열어 주세요.';return}
+ $('#shareStatus').textContent='불러오는 중…';
+ const tm=setTimeout(()=>{if(!PROJECTS.length)$('#shareStatus').textContent='저장된 현장을 아직 불러오지 못했습니다.'},10000);
+ try{const [ps,gs]=await Promise.all([DB.collection('projects').get(),DB.collection('grants').get()]);clearTimeout(tm);
+  PROJECTS=ps.docs.map(d=>{const x=d.data();return {id:d.id,name:x.name,state:x.state,savedAt:x.savedAt||x.updatedAt||''}}).filter(p=>p.state&&Array.isArray(p.state.cabs));
+  GRANTS=gs.docs.map(d=>d.data());
+  if(!PROJECTS.length){const st=defaults();st.project.name='샘플 주방 (예시)';const now=new Date().toISOString();await DB.doc('projects/sample').set({name:st.project.name,state:st,savedAt:now});PROJECTS=[{id:'sample',name:st.project.name,state:st,savedAt:now}]}
+  PROJECTS.sort((a,b)=>String(b.savedAt).localeCompare(String(a.savedAt)));
+  let want=sget('tbt_pid');if(!PROJECTS.some(p=>p.id===want))want=PROJECTS[0].id;openProject(want);
+ }catch(e){clearTimeout(tm);$('#shareStatus').textContent='저장된 현장을 불러오지 못했습니다.'}
+}
+$('#btnSave').onclick=()=>withBusy(saveProj);
+$('#useHome').checked=sget('tbt_home')==='1';$('#useHome').onchange=e=>{sset('tbt_home',e.target.checked?'1':null);toast(e.target.checked?'이제 링크가 더빌드탑 홈페이지 주소로 복사됩니다.':'claude.ai 주소로 복사됩니다.')};
+$('#btnNewProj').onclick=newProj;
+$('#btnDelProj').onclick=e=>delProj(e.currentTarget);
+$('#btnGrant').onclick=()=>withBusy(createGrant);
+$('#btnRevert').onclick=()=>{sset(draftKey(),null);if(MODE==='owner')openProject(CUR_PID);else location.reload()};
+$('#btnMode').onclick=()=>{PREVIEW_CUST=true;applyMode();toast('고객님이 보는 화면입니다')};
+$('#btnModeBack').onclick=()=>{PREVIEW_CUST=false;applyMode()};
+$('#projSel').onchange=e=>openProject(e.target.value);
+$('#btnSend').onclick=async()=>{const code=await encodeState();copyText(changeText()+'\n\n▼ 설계 코드 (대표님이 그대로 불러올 수 있습니다)\n'+code,'복사했습니다. 카톡에 붙여 넣어 대표님께 보내 주세요.')};
+$('#btnTel').onclick=()=>copyText('010-5467-9349','번호를 복사했습니다');
+$('#btnTel2').onclick=()=>copyText('010-5467-9349','번호를 복사했습니다',$('#telBox'));
+$('#btnImport').onclick=async()=>{const v=$('#importIn').value;if(!v.trim()){toast('고객님이 보낸 카톡 내용을 붙여 넣어 주세요.');return}
+ try{const st=await decodeCode(v);loadState(st,BASE);markDirty();$('#importIn').value='';toast('고객님 설계를 불러왔습니다. 확인 후 저장해 주세요.')}
+ catch(e){toast('설계 코드를 찾지 못했습니다. "TBT"로 시작하는 부분까지 모두 붙여 넣어 주세요.')}};
+window.addEventListener('hashchange',()=>{if(MODE!=='owner')location.reload()});
+(async function(){
+ const cl=window.claude;
+ if(!cl||typeof cl.use!=='function'){if(/^#c-/.test(location.hash)){await startCustomer();return}showNoAccess();return}
+ const [usr,dls]=await Promise.all([cl.use('user'),cl.use('downloads')]);USR=usr;DLS=dls;
+ IS_OWNER=USR?await USR.isOwner():false;
+ if(IS_OWNER){[AR,DB]=await Promise.all([cl.use('artifact'),cl.use('db')]);await startOwner()}
+ else await startCustomer();
+})();
+
+update();
+</script></body></html>
