@@ -120,6 +120,7 @@ footer{padding:28px 0 90px;color:var(--sub);font-size:13px}
 .totalbar .t b{font-size:15px}
 .totalbar .t.big b{font-size:17px}
 .totalbar .btn{padding:6px 10px;font-size:12.5px}
+label.vatchk{display:inline-flex;align-items:center;gap:4px;margin-left:8px;font-size:12.5px;color:var(--accent);font-weight:700;cursor:pointer;white-space:nowrap}
 @media (max-width:600px){
  .totalbar .wrap{flex-wrap:nowrap;gap:10px;padding:5px 10px}
  .totalbar .t:not(.big):not(:nth-child(5)){display:none}
@@ -129,6 +130,9 @@ footer{padding:28px 0 90px;color:var(--sub);font-size:13px}
  .totalbar .acts{flex-wrap:nowrap;gap:4px}
  .totalbar #b-print{display:none}
  .totalbar .btn{padding:6px 9px;font-size:12px;white-space:nowrap}
+ label.vatchk{display:flex;margin:4px 0 0}
+ #quote thead th:nth-child(3),#quote tbody td:nth-child(3),#quote thead th:nth-child(5),#quote tbody td:nth-child(5){display:none}
+ #quote{font-size:13px}
 }
 </style>
 </head>
@@ -137,6 +141,10 @@ footer{padding:28px 0 90px;color:var(--sub);font-size:13px}
 <!-- ▼▼ 제안서 데이터 (이 부분만 바꾸면 내용이 모두 바뀝니다) ▼▼ -->
 <script id="proposal-data" type="application/json">
 {
+  "ohRate": 0.06,
+  "pfRate": 0.1,
+  "roundUnit": 10000,
+  "taxInvoice": false,
   "hideLabels": true,
   "noHighlight": true,
   "cam": [
@@ -364,7 +372,7 @@ footer{padding:28px 0 90px;color:var(--sub);font-size:13px}
       "spec": "슬라이딩 유리 2짝, 상하 레일, 실리콘 제거",
       "qty": 1,
       "unit": "식",
-      "price": 466000,
+      "price": 399800,
       "days": 0,
       "phase": "wall",
       "required": true,
@@ -380,7 +388,7 @@ footer{padding:28px 0 90px;color:var(--sub);font-size:13px}
       "spec": "조적 · 방수 · 타일 마감 · 인조대리석 젠다이 상판",
       "qty": 1,
       "unit": "식",
-      "price": 1625000,
+      "price": 1395900,
       "days": 3,
       "phase": "wall",
       "required": true,
@@ -396,7 +404,7 @@ footer{padding:28px 0 90px;color:var(--sub);font-size:13px}
       "spec": "강화유리 8T 약 950×1,000, 젠다이 위 슬림 채널",
       "qty": 1,
       "unit": "식",
-      "price": 335000,
+      "price": 287500,
       "days": 1,
       "phase": "glass",
       "required": true,
@@ -412,7 +420,7 @@ footer{padding:28px 0 90px;color:var(--sub);font-size:13px}
       "spec": "기존 레일 자리 보수 포함",
       "qty": 1,
       "unit": "식",
-      "price": 154000,
+      "price": 132000,
       "days": 0,
       "phase": "glass",
       "required": true,
@@ -592,9 +600,13 @@ function totals(){
   const sel=D.items.filter(i=>i.checked);
   const sub=sel.reduce((s,i)=>s+amount(i),0);
   const disc=Number(get(D,'quote.discount'))||0;
-  const base=Math.max(0,sub-disc);
-  const vat = D.vatIncluded ? 0 : Math.round(base*(D.vatRate==null?0.1:D.vatRate));
-  return {sel,sub,disc,base,vat,total:base+vat};
+  const direct=Math.max(0,sub-disc);
+  const oh=+D.ohRate||0, pf=+D.pfRate||0, unit=+D.roundUnit||0;
+  const ohAmt=Math.floor(direct*oh), pfAmt=Math.floor((direct+ohAmt)*pf);
+  const pre=direct+ohAmt+pfAmt, rnd=unit?-(pre%unit):0, base=pre+rnd;
+  const vatOn=!!D.taxInvoice;
+  const vat=vatOn?Math.round(base*(D.vatRate==null?0.1:D.vatRate)):0;
+  return {sel,sub,disc,direct,ohAmt,pfAmt,rnd,base,vat,vatOn,total:base+vat};
 }
 
 /* ---------- 항목 체크 리스트 ---------- */
@@ -611,7 +623,7 @@ function renderList(){
         <div class="pr"></div>`;
       r.querySelector('.nm').textContent=it.name;
       r.querySelector('.sp').textContent=[it.spec,it.note].filter(Boolean).join(' · ');
-      r.querySelector('.pr').innerHTML=won(amount(it))+`<small>${it.qty} ${it.unit||''}${it.days?` · ${it.days}일`:''}</small>`;
+      r.querySelector('.pr').innerHTML=(it.tbd?'<span style="opacity:.6">추가 견적 ＿＿＿＿</span>':won(amount(it)))+`<small>${it.qty} ${it.unit||''}${it.days?` · ${it.days}일`:''}</small>`;
       r.querySelector('input').addEventListener('change',e=>{it.checked=e.target.checked;refresh();});
       r.addEventListener('mouseenter',()=>flash(it));
       box.appendChild(r);
@@ -643,15 +655,20 @@ function renderQuote(){
       const td=v=>{const c=document.createElement('td');c.textContent=v==null?'':v;return c;};
       tr.append(td(it.cat),td(it.name),td(it.spec));
       const q=td(it.qty);q.className='n';tr.append(q,td(it.unit));
-      const p=td(won(it.price));p.className='n';const a=td(won(amount(it)));a.className='n';tr.append(p,a);
+      const p=td(it.tbd?'':won(it.price));p.className='n';const a=td(it.tbd?'추가 견적 ＿＿':won(amount(it)));a.className='n';tr.append(p,a);
     }
     tb.appendChild(tr);
   });
-  const t=totals(); const cs=EDITING?7:6;
-  tf.innerHTML=`<tr><td colspan="${cs}">공급가 합계</td><td class="n">${won(t.sub)}</td></tr>`+
+  const t=totals(); const cs=(EDITING?7:6)-(!EDITING&&matchMedia('(max-width:600px)').matches?2:0);
+  const pct=v=>Math.round((+v||0)*100);
+  tf.innerHTML=`<tr><td colspan="${cs}">직접공사비</td><td class="n">${won(t.sub)}</td></tr>`+
     (t.disc?`<tr><td colspan="${cs}">할인</td><td class="n">-${won(t.disc)}</td></tr>`:'')+
-    (D.vatIncluded?`<tr><td colspan="${cs}">부가세</td><td class="n">포함</td></tr>`:`<tr><td colspan="${cs}">부가세 (${Math.round((D.vatRate==null?.1:D.vatRate)*100)}%)</td><td class="n">${won(t.vat)}</td></tr>`)+
-    `<tr class="grand"><td colspan="${cs}">총 공사금액</td><td class="n">${won(t.total)}</td></tr>`;
+    (D.ohRate?`<tr><td colspan="${cs}">공과잡비 · 공사관리비(물가상승) ${pct(D.ohRate)}%</td><td class="n">${won(t.ohAmt)}</td></tr>`:'')+
+    (D.pfRate?`<tr><td colspan="${cs}">기업이윤(유지관리비) ${pct(D.pfRate)}%</td><td class="n">${won(t.pfAmt)}</td></tr>`:'')+
+    (t.rnd?`<tr><td colspan="${cs}">단수 정리</td><td class="n">-${won(-t.rnd)}</td></tr>`:'')+
+    `<tr><td colspan="${cs}"><b>공급가액</b></td><td class="n"><b>${won(t.base)}</b></td></tr>`+
+    `<tr><td colspan="${cs}">부가가치세 ${pct(D.vatRate==null?.1:D.vatRate)}% (세금계산서 별도 · 선택사항) <label class="vatchk"><input type="checkbox" id="vat-chk" ${t.vatOn?'checked':''}> 세금계산서 발행</label></td><td class="n">${t.vatOn?won(t.vat):'별도'}</td></tr>`+
+    `<tr class="grand"><td colspan="${cs}">총 공사금액 ${t.vatOn?'(부가세 포함)':'(부가세 별도)'}</td><td class="n">${won(t.total)}</td></tr>`;
 }
 
 /* ---------- 공정표 ---------- */
@@ -709,9 +726,10 @@ function renderDone(){
 function renderTotals(){
   const t=totals();
   $('#t-count').textContent=t.sel.length+'개'; $('#t-sub').textContent=won(t.base);
-  $('#t-vat').textContent=D.vatIncluded?'포함':won(t.vat); $('#t-total').textContent=won(t.total);
+  $('#t-vat').textContent=t.vatOn?won(t.vat):'별도'; $('#t-total').textContent=won(t.total);
 }
 function refresh(){ renderList(); renderQuote(); renderTotals(); renderGantt(); update3D(); }
+document.addEventListener('change',e=>{ if(e.target&&e.target.id==='vat-chk'){ D.taxInvoice=e.target.checked; refresh(); } });
 
 /* ================= 3D ================= */
 let scene,camera,renderer,controls,meshes=[],wallMeshes=[],lowWalls=true,spin=false,flashIt=null,flashT=0;
@@ -836,7 +854,7 @@ function shareText(){
   const lines=[`[${get(D,'company.name')||''}] ${get(D,'project.title')||''}`,`고객: ${get(D,'client.name')||''} 님`,'','■ 선택한 공사'];
   t.sel.forEach(i=>lines.push(`- ${i.name}${i.spec?' ('+i.spec+')':''}: ${won(amount(i))}`));
   const un=D.items.filter(i=>!i.checked); if(un.length){lines.push('','■ 제외한 공사'); un.forEach(i=>lines.push(`- ${i.name}`));}
-  lines.push('',`공급가 ${won(t.base)} / 부가세 ${D.vatIncluded?'포함':won(t.vat)}`,`총 공사금액 ${won(t.total)}`,`예상 공사기간 ${S.total}일 (${iso(S.start)} ~ ${iso(S.end)})`);
+  lines.push('',`공급가액 ${won(t.base)} (공과잡비·공사관리비 ${Math.round((+D.ohRate||0)*100)}%, 기업이윤 ${Math.round((+D.pfRate||0)*100)}% 포함)`,`부가가치세 ${t.vatOn?won(t.vat)+' (세금계산서 발행)':'별도 (세금계산서 발행 시)'}`,`총 공사금액 ${won(t.total)}`,`예상 공사기간 ${S.total}일 (${iso(S.start)} ~ ${iso(S.end)})`);
   return lines.join('\n');
 }
 function toast(m){ const t=$('#toast'); t.textContent=m; t.classList.add('show'); setTimeout(()=>t.classList.remove('show'),2600); }
