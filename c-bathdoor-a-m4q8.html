@@ -1,0 +1,950 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>인테리어 제안서</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f5f3ef; --card:#ffffff; --ink:#1d232b; --sub:#5d6670; --line:#e3ded6;
+  --brand:#1f3a4d; --accent:#e07a2f; --accent-soft:#fbe9db; --ok:#2f7d5b;
+  --shadow:0 2px 14px rgba(20,30,40,.07);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#14181d; --card:#1c2229; --ink:#eef1f4; --sub:#9aa5b1; --line:#2c343d;
+    --brand:#8fb6d1; --accent:#f09a55; --accent-soft:#3a2a1d; --ok:#5cc196;
+    --shadow:0 2px 14px rgba(0,0,0,.35);
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#14181d; --card:#1c2229; --ink:#eef1f4; --sub:#9aa5b1; --line:#2c343d;
+  --brand:#8fb6d1; --accent:#f09a55; --accent-soft:#3a2a1d; --ok:#5cc196;
+  --shadow:0 2px 14px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans KR",system-ui,sans-serif;line-height:1.6;-webkit-text-size-adjust:100%}
+a{color:var(--brand)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 16px}
+header.hero{background:var(--brand);color:#fff;padding:36px 0 30px}
+:root[data-theme="dark"] header.hero{color:#0f151b}
+.hero .co{font-weight:900;letter-spacing:.08em;font-size:14px;opacity:.85}
+.hero h1{margin:6px 0 4px;font-size:clamp(24px,4.5vw,38px);line-height:1.25}
+.hero .meta{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;opacity:.9}
+.hero .summary{margin-top:14px;max-width:760px;font-size:15px;opacity:.95}
+nav.tabs{position:sticky;top:0;z-index:20;background:var(--card);border-bottom:1px solid var(--line);box-shadow:var(--shadow)}
+nav.tabs .wrap{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+nav.tabs a{flex:0 0 auto;padding:13px 14px;text-decoration:none;color:var(--sub);font-weight:500;font-size:14px;border-bottom:3px solid transparent}
+nav.tabs a.on{color:var(--ink);border-color:var(--accent)}
+section{padding:30px 0 6px}
+h2{font-size:22px;margin:0 0 4px}
+.lead{color:var(--sub);margin:0 0 16px;font-size:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
+.grid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:16px}
+@media (max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}}
+#viewer{position:relative;height:520px;border-radius:14px;overflow:hidden;background:linear-gradient(#eef1f4,#dfe4e9)}
+:root[data-theme="dark"] #viewer{background:linear-gradient(#222a33,#151a20)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) #viewer{background:linear-gradient(#222a33,#151a20)}}
+@media (max-width:600px){#viewer{height:380px}}
+#viewer canvas{display:block;touch-action:none}
+.vtools{position:absolute;left:10px;top:10px;display:flex;flex-wrap:wrap;gap:6px;z-index:2}
+.vtools button,.btn{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:7px 13px;font:inherit;font-size:13px;cursor:pointer}
+.vtools button.on{background:var(--brand);color:var(--card);border-color:var(--brand)}
+.vhint{position:absolute;right:10px;bottom:10px;font-size:12px;color:var(--sub);background:var(--card);padding:4px 10px;border-radius:999px;opacity:.9}
+.vfail{position:absolute;inset:0;display:none;align-items:center;justify-content:center;text-align:center;padding:20px;color:var(--sub)}
+.legend{display:flex;flex-wrap:wrap;gap:8px;padding:10px 12px;font-size:12px;color:var(--sub)}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.items{padding:6px 0}
+.cat{padding:10px 16px 4px;font-weight:700;font-size:13px;color:var(--brand);letter-spacing:.03em}
+.item{display:flex;gap:10px;align-items:flex-start;padding:10px 16px;border-top:1px solid var(--line);cursor:pointer}
+.item:hover{background:var(--accent-soft)}
+.item input[type=checkbox]{width:20px;height:20px;margin-top:2px;accent-color:var(--accent);flex:0 0 auto}
+.item .nm{font-weight:500}
+.item .sp{font-size:12px;color:var(--sub)}
+.item .pr{margin-left:auto;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;font-size:14px}
+.item .pr small{display:block;color:var(--sub);font-size:11px}
+.item.req .nm::after{content:"필수";margin-left:6px;font-size:10px;padding:1px 6px;border-radius:999px;background:var(--brand);color:var(--card);vertical-align:2px}
+.item.off .nm,.item.off .pr{opacity:.45}
+.totalbar{position:sticky;bottom:0;z-index:15;background:var(--card);border-top:2px solid var(--accent);box-shadow:0 -4px 16px rgba(0,0,0,.08)}
+.totalbar .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;padding-top:10px;padding-bottom:10px}
+.totalbar .t{font-size:13px;color:var(--sub)}
+.totalbar .t b{display:block;color:var(--ink);font-size:20px;font-variant-numeric:tabular-nums}
+.totalbar .t.big b{color:var(--accent);font-size:24px}
+.totalbar .acts{margin-left:auto;display:flex;flex-wrap:wrap;gap:6px}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:var(--bg);font-weight:500;color:var(--sub);font-size:12px;white-space:nowrap}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tblwrap{overflow-x:auto}
+tfoot td{font-weight:700}
+tfoot tr.grand td{color:var(--accent);font-size:17px}
+.gantt{padding:14px 16px}
+.grow{display:grid;grid-template-columns:150px minmax(0,1fr);gap:10px;align-items:center;padding:7px 0;border-bottom:1px dashed var(--line)}
+@media (max-width:600px){.grow{grid-template-columns:96px minmax(0,1fr)}}
+.grow .gn{font-size:13px;font-weight:500}
+.grow .gn small{display:block;color:var(--sub);font-weight:400;font-size:11px}
+.gtrack{position:relative;height:24px;background:var(--bg);border-radius:6px}
+.gbar{position:absolute;top:3px;bottom:3px;border-radius:5px;background:var(--brand);color:var(--card);font-size:11px;padding:0 6px;display:flex;align-items:center;white-space:nowrap;overflow:hidden;transition:left .35s,width .35s}
+.gbar.skip{background:transparent;color:var(--sub);border:1px dashed var(--line)}
+.gsum{display:flex;flex-wrap:wrap;gap:8px 24px;padding:12px 16px;border-top:1px solid var(--line);font-size:14px}
+.gsum b{color:var(--accent)}
+.steps{counter-reset:s;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.step{padding:16px;position:relative}
+.step::before{counter-increment:s;content:counter(s);position:absolute;right:14px;top:10px;font-size:28px;font-weight:900;color:var(--accent-soft)}
+.step h4{margin:0 0 4px;font-size:15px}
+.step p{margin:0;font-size:13px;color:var(--sub)}
+.warranty td:last-child{white-space:nowrap}
+footer{padding:28px 0 90px;color:var(--sub);font-size:13px}
+.editbar{display:none;background:#fff4c2;color:#5a4500;font-size:13px;padding:8px 0}
+.editing .editbar{display:block}
+.editing [data-bind]{outline:1px dashed var(--accent);outline-offset:2px;border-radius:3px;cursor:text}
+.editing .item{cursor:default}
+.ed input{width:100%;font:inherit;font-size:13px;padding:4px 6px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink)}
+.ed input.num{text-align:right}
+.ed .del{border:none;background:none;color:#c0392b;cursor:pointer;font-size:16px}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .25s;z-index:50}
+.toast.show{opacity:1}
+@media print{
+  nav.tabs,.totalbar,.vtools,.vhint,.no-print,.editbar{display:none!important}
+  section{page-break-inside:avoid}
+  body{background:#fff}
+}
+</style>
+</head>
+<body>
+
+<!-- ▼▼ 제안서 데이터 (이 부분만 바꾸면 내용이 모두 바뀝니다) ▼▼ -->
+<script id="proposal-data" type="application/json">
+{
+  "hideLabels": true,
+  "noHighlight": true,
+  "cam": [
+    -0.22,
+    0.88,
+    1.0
+  ],
+  "company": {
+    "name": "더빌드탑",
+    "ceo": "김종현",
+    "phone": "010-5467-9349",
+    "address": "부산 · thebuildtop.github.io"
+  },
+  "client": {
+    "name": "고객님",
+    "site": "욕실 샤워부스",
+    "date": "2026-12-02",
+    "validUntil": "제안일로부터 30일",
+    "area": "A안 · 고정 유리 + 경량 욕실 도어"
+  },
+  "vatRate": 0.1,
+  "vatIncluded": false,
+  "holidays": [
+    "2026-12-25"
+  ],
+  "rooms": [
+    {
+      "id": "bath",
+      "name": "욕실",
+      "x": 0,
+      "z": 0,
+      "w": 1.75,
+      "d": 2.4,
+      "h": 2.3,
+      "floor": "#eeeeec",
+      "wall": "#f3f2ee",
+      "openings": []
+    }
+  ],
+  "project": {
+    "title": "욕실 샤워 도어 교체 제안서 · A안",
+    "startDate": "2026-12-09",
+    "summary": "무겁게 밀어야 했던 슬라이딩 유리문을 걷어내고, 손끝으로도 가볍게 열리는 방수형 욕실 도어와 깔끔한 고정 유리로 바꿔 드리는 제안입니다. 세면대 쪽은 투명 유리로 열린 느낌을 그대로 살려 욕실이 좁아 보이지 않습니다."
+  },
+  "quote": {
+    "discount": 0,
+    "note": "※ 현장 실측 후 치수가 확정되며, 도어·강화유리는 실측 치수로 주문 제작됩니다(약 3~5일). 결제는 계약금 60% · 중도금 35%(설치 시) · 잔금 5%(준공 검수 후)로 진행됩니다. 계약이 확정되면 상세 도면 · 상세 견적 · 공정표를 세밀하게 정리해 보내 드립니다."
+  },
+  "objects": [
+    {
+      "id": "sfl",
+      "name": "샤워부스 바닥",
+      "room": "bath",
+      "x": 0,
+      "z": 0,
+      "w": 1.75,
+      "d": 0.95,
+      "h": 0.012,
+      "y": 0,
+      "color": "#e2e0dc",
+      "part": "showerfloor"
+    },
+    {
+      "id": "pipe",
+      "name": "샤워 수전",
+      "room": "bath",
+      "x": 0.9,
+      "z": 0.02,
+      "w": 0.03,
+      "d": 0.05,
+      "h": 1.9,
+      "y": 0,
+      "color": "#c9ccd0",
+      "part": "fixture"
+    },
+    {
+      "id": "head",
+      "name": "샤워 헤드",
+      "room": "bath",
+      "x": 0.84,
+      "z": 0.02,
+      "w": 0.15,
+      "d": 0.15,
+      "h": 0.02,
+      "y": 1.88,
+      "color": "#c9ccd0",
+      "part": "fixture"
+    },
+    {
+      "id": "basin",
+      "name": "세면대",
+      "room": "bath",
+      "x": 1.28,
+      "z": 1.1,
+      "w": 0.44,
+      "d": 0.5,
+      "h": 0.17,
+      "y": 0.68,
+      "color": "#f7f6f2",
+      "part": "fixture"
+    },
+    {
+      "id": "ped",
+      "name": "세면대 받침",
+      "room": "bath",
+      "x": 1.45,
+      "z": 1.25,
+      "w": 0.14,
+      "d": 0.18,
+      "h": 0.68,
+      "y": 0,
+      "color": "#f7f6f2",
+      "part": "fixture"
+    },
+    {
+      "id": "mirror",
+      "name": "거울",
+      "room": "bath",
+      "x": 1.71,
+      "z": 1.1,
+      "w": 0.02,
+      "d": 0.5,
+      "h": 0.7,
+      "y": 1.1,
+      "color": "#cfe0e6",
+      "part": "fixture"
+    },
+    {
+      "id": "tank",
+      "name": "변기 물탱크",
+      "room": "bath",
+      "x": 1.55,
+      "z": 1.75,
+      "w": 0.18,
+      "d": 0.4,
+      "h": 0.8,
+      "y": 0,
+      "color": "#f7f6f2",
+      "part": "fixture"
+    },
+    {
+      "id": "bowl",
+      "name": "변기",
+      "room": "bath",
+      "x": 1.15,
+      "z": 1.8,
+      "w": 0.4,
+      "d": 0.3,
+      "h": 0.4,
+      "y": 0,
+      "color": "#f7f6f2",
+      "part": "fixture"
+    },
+    {
+      "id": "jl",
+      "name": "문틀",
+      "room": "bath",
+      "x": 0.0,
+      "z": 0.92,
+      "w": 0.05,
+      "d": 0.1,
+      "h": 2.03,
+      "y": 0,
+      "color": "#f6f5f1",
+      "part": "door"
+    },
+    {
+      "id": "jr",
+      "name": "문틀",
+      "room": "bath",
+      "x": 0.75,
+      "z": 0.92,
+      "w": 0.05,
+      "d": 0.1,
+      "h": 2.03,
+      "y": 0,
+      "color": "#f6f5f1",
+      "part": "door"
+    },
+    {
+      "id": "jh",
+      "name": "문틀 상부",
+      "room": "bath",
+      "x": 0.0,
+      "z": 0.92,
+      "w": 0.8,
+      "d": 0.1,
+      "h": 0.06,
+      "y": 2.0,
+      "color": "#f6f5f1",
+      "part": "door"
+    },
+    {
+      "id": "leaf",
+      "name": "경량 욕실 도어",
+      "room": "bath",
+      "x": 0.05,
+      "z": 0.95,
+      "w": 0.7,
+      "d": 0.035,
+      "h": 1.97,
+      "y": 0,
+      "color": "#f8f7f3",
+      "part": "door",
+      "rotY": -55,
+      "hx": 0.06,
+      "hz": 0.97
+    },
+    {
+      "id": "win",
+      "name": "도어 불투명 창",
+      "room": "bath",
+      "x": 0.17,
+      "z": 0.94,
+      "w": 0.46,
+      "d": 0.055,
+      "h": 0.55,
+      "y": 1.25,
+      "color": "#d8e6ec",
+      "part": "door",
+      "opacity": 0.8,
+      "rotY": -55,
+      "hx": 0.06,
+      "hz": 0.97
+    },
+    {
+      "id": "hdl",
+      "name": "손잡이",
+      "room": "bath",
+      "x": 0.66,
+      "z": 0.92,
+      "w": 0.04,
+      "d": 0.1,
+      "h": 0.12,
+      "y": 0.95,
+      "color": "#9aa0a6",
+      "part": "door",
+      "rotY": -55,
+      "hx": 0.06,
+      "hz": 0.97
+    },
+    {
+      "id": "gl",
+      "name": "고정 강화유리",
+      "room": "bath",
+      "x": 0.8,
+      "z": 0.955,
+      "w": 0.93,
+      "d": 0.02,
+      "h": 2.0,
+      "y": 0,
+      "color": "#bfe0ea",
+      "part": "glass",
+      "opacity": 0.35
+    },
+    {
+      "id": "chb",
+      "name": "하부 채널",
+      "room": "bath",
+      "x": 0.8,
+      "z": 0.94,
+      "w": 0.93,
+      "d": 0.05,
+      "h": 0.03,
+      "y": 0,
+      "color": "#c5c9cd",
+      "part": "glass"
+    },
+    {
+      "id": "chs",
+      "name": "측면 채널",
+      "room": "bath",
+      "x": 1.72,
+      "z": 0.94,
+      "w": 0.02,
+      "d": 0.05,
+      "h": 2.0,
+      "y": 0,
+      "color": "#c5c9cd",
+      "part": "glass"
+    }
+  ],
+  "phases": [
+    {
+      "id": "door",
+      "name": "철거 · 도어 설치",
+      "desc": "기존 유리문·프레임 철거, 문틀 고정, 경량 도어 설치"
+    },
+    {
+      "id": "glass",
+      "name": "유리 · 실리콘",
+      "desc": "고정 강화유리 설치, 방수 실리콘, 줄눈 보수, 청소"
+    }
+  ],
+  "items": [
+    {
+      "id": "a1",
+      "cat": "철거",
+      "name": "기존 샤워 유리문 · 프레임 철거",
+      "spec": "슬라이딩 유리 2짝, 상하 레일, 실리콘 제거",
+      "qty": 1,
+      "unit": "식",
+      "price": 241000,
+      "days": 0,
+      "phase": "door",
+      "required": true,
+      "checked": true,
+      "targets": [
+        "bath:showerfloor"
+      ]
+    },
+    {
+      "id": "a2",
+      "cat": "도어",
+      "name": "경량 ABS 욕실 도어 설치",
+      "spec": "방수형 여닫이 약 700×2,000, 상부 불투명 창, 욕실용 손잡이",
+      "qty": 1,
+      "unit": "식",
+      "price": 935000,
+      "days": 1,
+      "phase": "door",
+      "required": true,
+      "checked": true,
+      "targets": [
+        "bath:door"
+      ]
+    },
+    {
+      "id": "a3",
+      "cat": "유리",
+      "name": "고정 강화유리 판넬",
+      "spec": "강화유리 8T 약 950×2,000, 슬림 채널 고정",
+      "qty": 1,
+      "unit": "식",
+      "price": 441000,
+      "days": 1,
+      "phase": "glass",
+      "required": true,
+      "checked": true,
+      "targets": [
+        "bath:glass"
+      ]
+    },
+    {
+      "id": "a4",
+      "cat": "마감",
+      "name": "방수 실리콘 · 줄눈 보수 · 청소",
+      "spec": "기존 레일 자리 보수 포함",
+      "qty": 1,
+      "unit": "식",
+      "price": 153000,
+      "days": 0,
+      "phase": "glass",
+      "required": true,
+      "checked": true,
+      "targets": []
+    }
+  ],
+  "completion": {
+    "steps": [
+      {
+        "title": "자체 점검",
+        "desc": "문 여닫힘, 유리 고정, 실리콘 상태를 더빌드탑이 먼저 점검합니다."
+      },
+      {
+        "title": "고객 동행 검수",
+        "desc": "고객님과 함께 사용감과 물 빠짐을 확인합니다."
+      },
+      {
+        "title": "보완 작업",
+        "desc": "검수에서 나온 부분을 약속한 날짜 안에 처리합니다."
+      },
+      {
+        "title": "인도 및 잔금",
+        "desc": "실리콘 경화(24시간) 안내와 함께 인도하고 잔금을 정산합니다."
+      },
+      {
+        "title": "하자보수(A/S)",
+        "desc": "보증 기간 안에 문제가 생기면 연락 주시는 대로 방문해 처리합니다."
+      }
+    ],
+    "warranty": [
+      {
+        "name": "도어 설치",
+        "desc": "처짐·개폐 불량(시공 원인)",
+        "period": "1년"
+      },
+      {
+        "name": "유리 · 실리콘",
+        "desc": "들뜸·누수(시공 원인)",
+        "period": "1년"
+      },
+      {
+        "name": "손잡이 · 경첩",
+        "desc": "제조사 보증 기준",
+        "period": "제조사 기준"
+      }
+    ],
+    "as": "A/S 접수: 더빌드탑 010-5467-9349로 사진과 함께 문자 주시면 3일 이내 방문 일정을 잡아 드립니다."
+  },
+  "editable": false
+}
+</script>
+<!-- ▲▲ 제안서 데이터 끝 ▲▲ -->
+
+<div class="editbar"><div class="wrap">✏️ 편집 모드 — 점선 글자를 클릭해 수정하고, 공사 항목 표에서 금액·수량·일수를 바꾼 뒤 <b>[수정본 저장]</b>을 누르세요.</div></div>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="co" data-bind="company.name"></div>
+    <h1 data-bind="project.title"></h1>
+    <div class="meta">
+      <span>고객 <b data-bind="client.name"></b> 님</span>
+      <span>현장 <span data-bind="client.site"></span></span>
+      <span>면적 <span data-bind="client.area"></span></span>
+      <span>제안일 <span data-bind="client.date"></span></span>
+    </div>
+    <p class="summary" data-bind="project.summary"></p>
+  </div>
+</header>
+
+<nav class="tabs"><div class="wrap">
+  <a href="#s-3d" class="on">① 3D 둘러보기</a>
+  <a href="#s-quote">② 견적서</a>
+  <a href="#s-schedule">③ 공사 일정</a>
+  <a href="#s-done">④ 준공·A/S</a>
+</div></nav>
+
+<main class="wrap">
+
+<section id="s-3d">
+  <h2>3D 공간 둘러보기 · 공사 항목 선택</h2>
+  <p class="lead">화면을 끌어서 돌려보고, 두 손가락(휠)으로 확대해 보세요. 오른쪽에서 원하는 공사를 체크하면 해당 부위가 <b style="color:var(--accent)">주황색</b>으로 표시되고 금액·공사 기간이 바로 바뀝니다.</p>
+  <div class="grid">
+    <div class="card">
+      <div id="viewer">
+        <div class="vtools">
+          <button id="b-top">위에서 보기</button>
+          <button id="b-persp" class="on">입체로 보기</button>
+          <button id="b-walls" class="on">벽 낮추기</button>
+          <button id="b-spin">자동 회전</button>
+        </div>
+        <div class="vhint">드래그: 회전 · 휠/핀치: 확대</div>
+        <div class="vfail" id="vfail">3D 화면을 불러오지 못했습니다.<br>인터넷 연결을 확인하거나 크롬·사파리 최신 버전으로 열어 주세요.</div>
+      </div>
+      <div class="legend" id="legend"></div>
+    </div>
+    <div class="card items" id="itemlist"></div>
+  </div>
+</section>
+
+<section id="s-quote">
+  <h2>고객용 견적서</h2>
+  <p class="lead">체크한 항목만 합계에 들어갑니다. 단가는 자재·인건비를 포함한 금액입니다.</p>
+  <div class="card tblwrap">
+    <table id="quote">
+      <thead><tr><th>구분</th><th>공사 항목</th><th>규격·내용</th><th class="n">수량</th><th>단위</th><th class="n">단가</th><th class="n">금액</th><th class="no-print ed-col" style="display:none"></th></tr></thead>
+      <tbody></tbody>
+      <tfoot></tfoot>
+    </table>
+  </div>
+  <div class="no-print ed-only" style="display:none;margin-top:10px"><button class="btn" id="b-additem">+ 공사 항목 추가</button></div>
+  <p class="lead" style="margin-top:10px" data-bind="quote.note"></p>
+</section>
+
+<section id="s-schedule">
+  <h2>공사 일정 (공정표)</h2>
+  <p class="lead">선택한 공사에 맞춰 일정이 자동으로 계산됩니다. 일요일·공휴일은 쉬는 것을 기준으로 했으며 현장 사정에 따라 달라질 수 있습니다.</p>
+  <div class="card">
+    <div class="gantt" id="gantt"></div>
+    <div class="gsum" id="gsum"></div>
+  </div>
+</section>
+
+<section id="s-done">
+  <h2>준공 · 마무리 · A/S 안내</h2>
+  <p class="lead">공사가 끝나면 아래 순서로 함께 확인하고 인도해 드립니다.</p>
+  <div class="steps" id="steps"></div>
+  <div class="card tblwrap" style="margin-top:16px">
+    <table class="warranty"><thead><tr><th>하자보수 대상</th><th>내용</th><th>보증 기간</th></tr></thead><tbody id="warranty"></tbody></table>
+  </div>
+  <p class="lead" style="margin-top:10px" data-bind="completion.as"></p>
+</section>
+
+<footer>
+  <div><b data-bind="company.name"></b> · 대표 <span data-bind="company.ceo"></span> · <span data-bind="company.phone"></span></div>
+  <div data-bind="company.address"></div>
+  <div>견적 유효기간: <span data-bind="client.validUntil"></span> · 본 제안서의 3D 모형은 이해를 돕기 위한 개략도이며 실제 치수·마감과 차이가 있을 수 있습니다.</div>
+</footer>
+</main>
+
+<div class="totalbar"><div class="wrap">
+  <div class="t">선택 항목<b id="t-count">0</b></div>
+  <div class="t">공급가<b id="t-sub">0</b></div>
+  <div class="t">부가세<b id="t-vat">0</b></div>
+  <div class="t big">총 공사금액<b id="t-total">0</b></div>
+  <div class="t">예상 공사기간<b id="t-days">0일</b></div>
+  <div class="acts">
+    <button class="btn primary" id="b-share">선택 내용 보내기</button>
+    <button class="btn" id="b-print">PDF·인쇄</button>
+    <button class="btn ed-only" id="b-save" style="display:none">수정본 저장</button>
+    <button class="btn ed-only" id="b-savec" style="display:none">고객용 저장</button>
+    <button class="btn" id="b-edit" style="display:none">편집</button>
+  </div>
+</div></div>
+<div class="toast" id="toast"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+(function(){
+"use strict";
+/* 원본 HTML(수정본 저장용) — 화면을 그리기 전에 보관 */
+const __ORIGINAL_HTML__ = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+const D = JSON.parse(document.getElementById('proposal-data').textContent);
+const $ = s=>document.querySelector(s), $$ = s=>[...document.querySelectorAll(s)];
+const won = n => Math.round(n).toLocaleString('ko-KR') + '원';
+const get = (o,p)=>p.split('.').reduce((a,k)=>a==null?a:a[k],o);
+const set = (o,p,v)=>{const ks=p.split('.');let a=o;ks.slice(0,-1).forEach(k=>{a[k]=a[k]||{};a=a[k]});a[ks.at(-1)]=v;};
+D.items = D.items || []; D.rooms = D.rooms || []; D.phases = D.phases || [];
+D.items.forEach((it,i)=>{ if(!it.id) it.id='i'+(i+1); if(it.checked===undefined) it.checked=true; if(it.required) it.checked=true; });
+const editMode = !!D.editable || location.hash==='#edit';
+let EDITING = false;
+
+document.title = (get(D,'project.title')||'인테리어 제안서') + ' · ' + (get(D,'company.name')||'');
+
+/* ---------- 텍스트 바인딩 ---------- */
+function renderBinds(){ $$('[data-bind]').forEach(el=>{ const v=get(D,el.dataset.bind); el.textContent = v==null?'':v; }); }
+
+/* ---------- 금액 계산 ---------- */
+const amount = it => (Number(it.qty)||0)*(Number(it.price)||0);
+function totals(){
+  const sel=D.items.filter(i=>i.checked);
+  const sub=sel.reduce((s,i)=>s+amount(i),0);
+  const disc=Number(get(D,'quote.discount'))||0;
+  const base=Math.max(0,sub-disc);
+  const vat = D.vatIncluded ? 0 : Math.round(base*(D.vatRate==null?0.1:D.vatRate));
+  return {sel,sub,disc,base,vat,total:base+vat};
+}
+
+/* ---------- 항목 체크 리스트 ---------- */
+const cats=()=>{const o=[];D.items.forEach(i=>{const c=i.cat||'기타';if(!o.includes(c))o.push(c)});return o;};
+function renderList(){
+  const box=$('#itemlist'); box.innerHTML='';
+  cats().forEach(c=>{
+    const h=document.createElement('div');h.className='cat';h.textContent=c;box.appendChild(h);
+    D.items.filter(i=>(i.cat||'기타')===c).forEach(it=>{
+      const r=document.createElement('label');
+      r.className='item'+(it.required?' req':'')+(it.checked?'':' off');
+      r.innerHTML=`<input type="checkbox" ${it.checked?'checked':''} ${it.required?'disabled':''}>
+        <div><div class="nm"></div><div class="sp"></div></div>
+        <div class="pr"></div>`;
+      r.querySelector('.nm').textContent=it.name;
+      r.querySelector('.sp').textContent=[it.spec,it.note].filter(Boolean).join(' · ');
+      r.querySelector('.pr').innerHTML=won(amount(it))+`<small>${it.qty} ${it.unit||''}${it.days?` · ${it.days}일`:''}</small>`;
+      r.querySelector('input').addEventListener('change',e=>{it.checked=e.target.checked;refresh();});
+      r.addEventListener('mouseenter',()=>flash(it));
+      box.appendChild(r);
+    });
+  });
+}
+
+/* ---------- 견적서 표 ---------- */
+function renderQuote(){
+  const tb=$('#quote tbody'), tf=$('#quote tfoot'); tb.innerHTML='';
+  $$('.ed-col').forEach(e=>e.style.display=EDITING?'':'none');
+  D.items.forEach(it=>{
+    if(!EDITING && !it.checked) return;
+    const tr=document.createElement('tr');
+    if(EDITING){
+      tr.className='ed';
+      tr.innerHTML=`<td><input data-k="cat"></td><td><input data-k="name"></td><td><input data-k="spec"></td>
+        <td class="n"><input class="num" data-k="qty" type="number" step="any"></td><td><input data-k="unit"></td>
+        <td class="n"><input class="num" data-k="price" type="number" step="any"></td><td class="n amt"></td>
+        <td><button class="del" title="삭제">✕</button></td>`;
+      tr.querySelectorAll('input').forEach(inp=>{
+        const k=inp.dataset.k; inp.value=it[k]==null?'':it[k];
+        inp.addEventListener('input',()=>{ it[k]= inp.type==='number'? Number(inp.value): inp.value;
+          tr.querySelector('.amt').textContent=won(amount(it)); renderList(); renderTotals(); renderGantt(); update3D(); });
+      });
+      tr.querySelector('.amt').textContent=won(amount(it));
+      tr.querySelector('.del').onclick=()=>{ if(confirm(`'${it.name}' 항목을 삭제할까요?`)){ D.items.splice(D.items.indexOf(it),1); refresh(); } };
+    } else {
+      const td=v=>{const c=document.createElement('td');c.textContent=v==null?'':v;return c;};
+      tr.append(td(it.cat),td(it.name),td(it.spec));
+      const q=td(it.qty);q.className='n';tr.append(q,td(it.unit));
+      const p=td(won(it.price));p.className='n';const a=td(won(amount(it)));a.className='n';tr.append(p,a);
+    }
+    tb.appendChild(tr);
+  });
+  const t=totals(); const cs=EDITING?7:6;
+  tf.innerHTML=`<tr><td colspan="${cs}">공급가 합계</td><td class="n">${won(t.sub)}</td></tr>`+
+    (t.disc?`<tr><td colspan="${cs}">할인</td><td class="n">-${won(t.disc)}</td></tr>`:'')+
+    (D.vatIncluded?`<tr><td colspan="${cs}">부가세</td><td class="n">포함</td></tr>`:`<tr><td colspan="${cs}">부가세 (${Math.round((D.vatRate==null?.1:D.vatRate)*100)}%)</td><td class="n">${won(t.vat)}</td></tr>`)+
+    `<tr class="grand"><td colspan="${cs}">총 공사금액</td><td class="n">${won(t.total)}</td></tr>`;
+}
+
+/* ---------- 공정표 ---------- */
+const HOLI = new Set((D.holidays||[]).map(String));
+const iso = d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+function addWork(start,days){ // 작업일 days만큼 진행 후 종료일 반환
+  const d=new Date(start); let n=0;
+  while(true){ const off=d.getDay()===0||HOLI.has(iso(d)); if(!off){n++; if(n>=days) return new Date(d);} d.setDate(d.getDate()+1); }
+}
+function nextWork(d0){ const d=new Date(d0); d.setDate(d.getDate()+1); while(d.getDay()===0||HOLI.has(iso(d))) d.setDate(d.getDate()+1); return d; }
+function schedule(){
+  const start=new Date((get(D,'project.startDate')||iso(new Date()))+'T00:00:00');
+  while(start.getDay()===0||HOLI.has(iso(start))) start.setDate(start.getDate()+1);
+  let cur=new Date(start); const rows=[]; let total=0;
+  D.phases.forEach(ph=>{
+    const its=D.items.filter(i=>i.checked && i.phase===ph.id);
+    let days=its.reduce((s,i)=>s+(Number(i.days)||0),0);
+    if(ph.fixedDays && (its.length || ph.always)) days=Math.max(days,ph.fixedDays);
+    if(ph.maxDays) days=Math.min(days,ph.maxDays);
+    days=Math.ceil(days);
+    if(days>0){ const s=new Date(cur), e=addWork(s,days); rows.push({ph,days,s,e,its}); total+=days; cur=nextWork(e); }
+    else rows.push({ph,days:0,its});
+  });
+  const done=rows.filter(r=>r.days).at(-1);
+  return {start,rows,total,end:done?done.e:start};
+}
+const md=d=>`${d.getMonth()+1}/${d.getDate()}`;
+function renderGantt(){
+  const S=schedule(), g=$('#gantt'); g.innerHTML='';
+  const span=Math.max(1,(S.end-S.start)/864e5+1);
+  S.rows.forEach(r=>{
+    const row=document.createElement('div');row.className='grow';
+    row.innerHTML=`<div class="gn"></div><div class="gtrack"></div>`;
+    row.querySelector('.gn').innerHTML=`${r.ph.name}<small>${r.days?r.days+'일 · '+md(r.s)+'~'+md(r.e):'이번 공사 제외'}</small>`;
+    const b=document.createElement('div');
+    if(r.days){ b.className='gbar'; const l=(r.s-S.start)/864e5/span*100, w=((r.e-r.s)/864e5+1)/span*100;
+      b.style.left=l+'%'; b.style.width=Math.max(w,3)+'%'; b.textContent=r.its.map(i=>i.name).join(', ')||r.ph.desc||''; b.title=r.ph.desc||''; }
+    else { b.className='gbar skip'; b.style.left='0'; b.style.width='100%'; b.textContent='—'; }
+    row.querySelector('.gtrack').appendChild(b); g.appendChild(row);
+  });
+  const cal=Math.round((S.end-S.start)/864e5)+1;
+  $('#gsum').innerHTML=`<span>착공 <b>${iso(S.start)}</b></span><span>준공 예정 <b>${iso(S.end)}</b></span><span>작업일수 <b>${S.total}일</b> (달력 기준 ${cal}일)</span>`;
+  $('#t-days').textContent=S.total+'일';
+  return S;
+}
+
+/* ---------- 준공 안내 ---------- */
+function renderDone(){
+  const st=$('#steps'); st.innerHTML='';
+  (get(D,'completion.steps')||[]).forEach(s=>{const c=document.createElement('div');c.className='card step';c.innerHTML='<h4></h4><p></p>';c.querySelector('h4').textContent=s.title;c.querySelector('p').textContent=s.desc;st.appendChild(c);});
+  const w=$('#warranty'); w.innerHTML='';
+  (get(D,'completion.warranty')||[]).forEach(x=>{const tr=document.createElement('tr');['name','desc','period'].forEach(k=>{const td=document.createElement('td');td.textContent=x[k]||'';tr.appendChild(td);});w.appendChild(tr);});
+}
+
+function renderTotals(){
+  const t=totals();
+  $('#t-count').textContent=t.sel.length+'개'; $('#t-sub').textContent=won(t.base);
+  $('#t-vat').textContent=D.vatIncluded?'포함':won(t.vat); $('#t-total').textContent=won(t.total);
+}
+function refresh(){ renderList(); renderQuote(); renderTotals(); renderGantt(); update3D(); }
+
+/* ================= 3D ================= */
+let scene,camera,renderer,controls,meshes=[],wallMeshes=[],lowWalls=true,spin=false,flashIt=null,flashT=0;
+const HL=0xe07a2f;
+function init3D(){
+  const el=$('#viewer');
+  if(!window.THREE||!THREE.OrbitControls||!D.rooms.length){ $('#vfail').style.display='flex'; if(!D.rooms.length) $('#vfail').textContent='3D 모형 데이터가 없습니다.'; return; }
+  try{
+    renderer=new THREE.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});
+  }catch(e){ $('#vfail').style.display='flex'; return; }
+  renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+  renderer.shadowMap.enabled=true;
+  el.appendChild(renderer.domElement);
+  scene=new THREE.Scene();
+  camera=new THREE.PerspectiveCamera(45,1,0.1,500);
+  controls=new THREE.OrbitControls(camera,renderer.domElement);
+  controls.enableDamping=true; controls.maxPolarAngle=Math.PI/2.05;
+  scene.add(new THREE.HemisphereLight(0xffffff,0x8a8070,0.75));
+  const sun=new THREE.DirectionalLight(0xffffff,0.65); sun.position.set(12,20,8); sun.castShadow=true;
+  sun.shadow.mapSize.set(2048,2048); const sc=sun.shadow.camera; sc.left=sc.bottom=-30; sc.right=sc.top=30; scene.add(sun);
+  buildModel(); fitView(false);
+  new ResizeObserver(resize).observe(el); resize();
+  $('#b-top').onclick=()=>{fitView(true);$('#b-top').classList.add('on');$('#b-persp').classList.remove('on');};
+  $('#b-persp').onclick=()=>{fitView(false);$('#b-persp').classList.add('on');$('#b-top').classList.remove('on');};
+  $('#b-walls').onclick=()=>{lowWalls=!lowWalls;$('#b-walls').classList.toggle('on',lowWalls);applyWallHeight();};
+  $('#b-spin').onclick=()=>{spin=!spin;controls.autoRotate=spin;controls.autoRotateSpeed=1.2;$('#b-spin').classList.toggle('on',spin);};
+  (function loop(t){ requestAnimationFrame(loop); controls.update(); pulse(t); renderer.render(scene,camera); })();
+}
+function resize(){ const el=$('#viewer'); const w=el.clientWidth,h=el.clientHeight; renderer.setSize(w,h); camera.aspect=w/h; camera.updateProjectionMatrix(); }
+let BB;
+function mat(c,o){ return new THREE.MeshStandardMaterial(Object.assign({color:new THREE.Color(c||'#dddddd'),roughness:.85,metalness:0},o||{})); }
+function tag(m,room,part){ Object.assign(m.userData,{room,part,base:m.material.color.clone()}); m.castShadow=true; m.receiveShadow=true; meshes.push(m); scene.add(m); return m; }
+function label(text,x,y,z){
+  const cv=document.createElement('canvas'); const ctx=cv.getContext('2d'); const fs=44;
+  ctx.font=`700 ${fs}px "Noto Sans KR",sans-serif`; const w=ctx.measureText(text).width+36;
+  cv.width=w; cv.height=fs+26; ctx.font=`700 ${fs}px "Noto Sans KR",sans-serif`;
+  ctx.fillStyle='rgba(31,58,77,.88)'; const r=18; ctx.beginPath(); ctx.moveTo(r,0);ctx.arcTo(w,0,w,cv.height,r);ctx.arcTo(w,cv.height,0,cv.height,r);ctx.arcTo(0,cv.height,0,0,r);ctx.arcTo(0,0,w,0,r);ctx.fill();
+  ctx.fillStyle='#fff'; ctx.textBaseline='middle'; ctx.fillText(text,18,cv.height/2+2);
+  const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(cv),depthTest:false}));
+  const s=0.011; sp.scale.set(cv.width*s,cv.height*s,1); sp.position.set(x,y,z); sp.renderOrder=10; scene.add(sp);
+}
+/* 벽 한 면: 개구부(문·창)를 피해 조각 박스로 생성 */
+function wall(room,side,x0,z0,len,horiz,h,t,color,openings){
+  const ops=(openings||[]).filter(o=>o.wall===side).map(o=>({a:+o.offset||0,b:(+o.offset||0)+(+o.width||0.9),
+    bot:o.type==='window'?(+o.sill||0.9):0, top:Math.min(h,(o.type==='window'?(+o.sill||0.9):0)+(+o.height||(o.type==='window'?1.2:2.1))),type:o.type})).sort((p,q)=>p.a-q.a);
+  const pieces=[]; let cur=0;
+  ops.forEach(o=>{ if(o.a>cur) pieces.push([cur,o.a,0,h]); if(o.bot>0) pieces.push([o.a,o.b,0,o.bot]); if(o.top<h) pieces.push([o.a,o.b,o.top,h]); cur=Math.max(cur,o.b); });
+  if(cur<len) pieces.push([cur,len,0,h]);
+  pieces.forEach(([a,b,y0,y1])=>{ if(b-a<0.01||y1-y0<0.01) return;
+    const g=horiz?new THREE.BoxGeometry(b-a,y1-y0,t):new THREE.BoxGeometry(t,y1-y0,b-a);
+    const m=new THREE.Mesh(g,mat(color)); const mid=(a+b)/2;
+    m.position.set(horiz?x0+mid:x0, (y0+y1)/2, horiz?z0:z0+mid);
+    m.userData.full={y0,y1,H:h}; tag(m,room,'walls'); wallMeshes.push(m); });
+  ops.forEach(o=>{ // 창문 유리 / 문 표시
+    const w=o.b-o.a, hh=o.top-o.bot, mid=(o.a+o.b)/2;
+    const g=horiz?new THREE.BoxGeometry(w,hh,0.03):new THREE.BoxGeometry(0.03,hh,w);
+    const m=new THREE.Mesh(g,mat(o.type==='window'?'#9fd0ea':'#b08a63',o.type==='window'?{transparent:true,opacity:.45}:{}));
+    m.position.set(horiz?x0+mid:x0,(o.bot+o.top)/2,horiz?z0:z0+mid);
+    m.userData.full={y0:o.bot,y1:o.top,H:h,open:true}; tag(m,room,o.type==='window'?'windows':'doors'); wallMeshes.push(m);
+  });
+}
+function buildModel(){
+  const box=new THREE.Box3();
+  D.rooms.forEach(r=>{
+    const x=+r.x||0,z=+r.z||0,w=+r.w||3,d=+r.d||3,h=+r.h||2.4,t=0.12;
+    const fl=new THREE.Mesh(new THREE.BoxGeometry(w,0.06,d),mat(r.floor||'#c8a97e'));
+    fl.position.set(x+w/2,-0.03,z+d/2); tag(fl,r.id,'floor');
+    const ce=new THREE.Mesh(new THREE.PlaneGeometry(w,d),mat(r.ceiling||'#ffffff',{transparent:true,opacity:0,side:THREE.DoubleSide}));
+    ce.rotation.x=Math.PI/2; ce.position.set(x+w/2,h,z+d/2); ce.userData.ceil=true; tag(ce,r.id,'ceiling');
+    const wc=r.wall||'#efece6', op=r.openings||[];
+    wall(r.id,'n',x,z,w,true,h,t,wc,op); wall(r.id,'s',x,z+d,w,true,h,t,wc,op);
+    wall(r.id,'w',x,z,d,false,h,t,wc,op); wall(r.id,'e',x+w,z,d,false,h,t,wc,op);
+    if(!D.hideLabels)label(r.name||r.id,x+w/2,Math.min(h,1.4)+0.35,z+d/2);
+    box.expandByPoint(new THREE.Vector3(x,0,z)); box.expandByPoint(new THREE.Vector3(x+w,h,z+d));
+  });
+  (D.objects||[]).forEach(o=>{
+    const r=D.rooms.find(q=>q.id===o.room)||{x:0,z:0};
+    const m=new THREE.Mesh(new THREE.BoxGeometry(+o.w||1,+o.h||0.9,+o.d||0.6),mat(o.color||'#9aa3ab',o.opacity!=null?{transparent:true,opacity:+o.opacity,depthWrite:false}:{}));
+    m.position.set((+r.x||0)+(+o.x||0)+(+o.w||1)/2,(+o.y||0)+(+o.h||0.9)/2,(+r.z||0)+(+o.z||0)+(+o.d||0.6)/2);
+    if(o.rotY){ const a=o.rotY*Math.PI/180, hx=(+r.x||0)+(o.hx!=null?+o.hx:+o.x||0), hz=(+r.z||0)+(o.hz!=null?+o.hz:(+o.z||0)+(+o.d||0.6)/2);
+      const dx=m.position.x-hx, dz=m.position.z-hz; m.position.x=hx+dx*Math.cos(a)+dz*Math.sin(a); m.position.z=hz-dx*Math.sin(a)+dz*Math.cos(a); m.rotation.y=a; }
+    tag(m,o.room,o.part||('obj:'+(o.id||o.name)));
+  });
+  BB=box; applyWallHeight(); buildLegend();
+}
+function applyWallHeight(){
+  wallMeshes.forEach(m=>{ const f=m.userData.full; const cut=lowWalls?Math.min(f.H,1.1):f.H;
+    const y0=f.y0,y1=Math.min(f.y1,cut); if(y1<=y0+0.01){m.visible=false;return;} m.visible=true;
+    const full=f.y1-f.y0; m.scale.y=(y1-y0)/full; m.position.y=(y0+y1)/2; });
+}
+function fitView(top){
+  const c=BB.getCenter(new THREE.Vector3()), s=BB.getSize(new THREE.Vector3()); const R=Math.max(s.x,s.z)*1.05+2;
+  controls.target.copy(new THREE.Vector3(c.x,0.5,c.z));
+  if(top) camera.position.set(c.x,R*1.55,c.z+0.01); else { const k=D.cam||[0.75,0.95,1.05]; camera.position.set(c.x+R*k[0],R*k[1],c.z+R*k[2]); }
+  camera.lookAt(controls.target);
+}
+function targetsOf(it){ return (it.targets||[]).map(t=>typeof t==='string'?{room:t.split(':')[0],part:(t.split(':')[1]||'all')}:t); }
+function matches(m,ts){ return ts.some(t=>(t.room==='*'||t.room===m.userData.room)&&(t.part==='all'||t.part===m.userData.part)); }
+function update3D(){
+  if(!scene) return;
+  const act=D.noHighlight?[]:D.items.filter(i=>i.checked).flatMap(targetsOf);
+  meshes.forEach(m=>{ const on=matches(m,act); m.userData.on=on;
+    m.material.color.copy(on?new THREE.Color(HL).lerp(m.userData.base,0.35):m.userData.base);
+    m.material.emissive=new THREE.Color(on?0x3a1600:0x000000);
+    if(m.userData.ceil){ m.material.opacity=on?0.22:0; m.material.depthWrite=false; m.visible=on; m.castShadow=false; }
+  });
+}
+function flash(it){ flashIt=it; flashT=performance.now(); }
+function pulse(t){
+  if(!flashIt) return; const k=(t-flashT)/900; if(k>1){flashIt=null;update3D();return;}
+  const ts=targetsOf(flashIt); const a=Math.sin(k*Math.PI*3)*0.5+0.5;
+  meshes.forEach(m=>{ if(matches(m,ts)) m.material.emissive=new THREE.Color(0xff8a2a).multiplyScalar(0.25+0.45*a); });
+}
+function buildLegend(){
+  const lg=$('#legend'); lg.innerHTML='<span><i style="background:var(--accent)"></i>선택한 공사 부위</span>';
+  D.rooms.forEach(r=>{ const s=document.createElement('span'); s.innerHTML=`<i style="background:${r.floor||'#c8a97e'}"></i>`; s.append(`${r.name} ${r.w}×${r.d}m`); lg.appendChild(s); });
+}
+
+/* ---------- 공유 ---------- */
+function shareText(){
+  const t=totals(), S=schedule();
+  const lines=[`[${get(D,'company.name')||''}] ${get(D,'project.title')||''}`,`고객: ${get(D,'client.name')||''} 님`,'','■ 선택한 공사'];
+  t.sel.forEach(i=>lines.push(`- ${i.name}${i.spec?' ('+i.spec+')':''}: ${won(amount(i))}`));
+  const un=D.items.filter(i=>!i.checked); if(un.length){lines.push('','■ 제외한 공사'); un.forEach(i=>lines.push(`- ${i.name}`));}
+  lines.push('',`공급가 ${won(t.base)} / 부가세 ${D.vatIncluded?'포함':won(t.vat)}`,`총 공사금액 ${won(t.total)}`,`예상 공사기간 ${S.total}일 (${iso(S.start)} ~ ${iso(S.end)})`);
+  return lines.join('\n');
+}
+function toast(m){ const t=$('#toast'); t.textContent=m; t.classList.add('show'); setTimeout(()=>t.classList.remove('show'),2600); }
+$('#b-share').onclick=async()=>{
+  const txt=shareText();
+  if(navigator.share){ try{ await navigator.share({title:get(D,'project.title')||'인테리어 제안서',text:txt}); return; }catch(e){ if(e.name==='AbortError') return; } }
+  try{ await navigator.clipboard.writeText(txt); }catch(e){ const ta=document.createElement('textarea'); ta.value=txt; document.body.appendChild(ta); ta.select(); try{document.execCommand('copy');}catch(_){} ta.remove(); }
+  const ph=(get(D,'company.phone')||'').replace(/[^0-9]/g,'');
+  if(ph && /Android|iPhone|iPad/i.test(navigator.userAgent) && confirm('선택 내용을 복사했습니다.\n문자로 바로 보낼까요? (카카오톡은 대화창에 붙여넣기 하세요)')){ location.href=`sms:${ph}${/iPhone|iPad/.test(navigator.userAgent)?'&':'?'}body=${encodeURIComponent(txt)}`; }
+  else toast('선택 내용이 복사되었습니다. 카카오톡·문자에 붙여넣기 해 주세요.');
+};
+$('#b-print').onclick=()=>window.print();
+
+/* ---------- 편집 모드 ---------- */
+function setEditing(on){
+  EDITING=on; document.body.classList.toggle('editing',on);
+  $$('.ed-only').forEach(e=>e.style.display=on?'':'none');
+  $('#b-edit').textContent=on?'편집 끝내기':'편집';
+  $$('[data-bind]').forEach(el=>{ el.contentEditable=on?'true':'false'; });
+  renderQuote();
+}
+if(editMode){ $('#b-edit').style.display=''; $('#b-edit').onclick=()=>setEditing(!EDITING); }
+document.addEventListener('input',e=>{ const el=e.target.closest&&e.target.closest('[data-bind]'); if(!el||!EDITING) return;
+  set(D,el.dataset.bind,el.textContent); $$(`[data-bind="${el.dataset.bind}"]`).forEach(o=>{ if(o!==el) o.textContent=el.textContent; }); });
+$('#b-additem').onclick=()=>{ D.items.push({id:'i'+Date.now(),cat:'추가',name:'새 공사 항목',spec:'',qty:1,unit:'식',price:0,days:0,phase:(D.phases.at(-1)||{}).id,checked:true,targets:[]}); refresh(); };
+function download(forClient){
+  const out=JSON.parse(JSON.stringify(D)); out.editable=!forClient;
+  const json=JSON.stringify(out,null,2).replace(/<\/script/gi,'<\\/script');
+  const html=__ORIGINAL_HTML__.replace(/(<script id="proposal-data" type="application\/json">)[\s\S]*?(<\/script>)/,(m,a,b)=>a+'\n'+json+'\n'+b);
+  const blob=new Blob([html],{type:'text/html;charset=utf-8'}); const a=document.createElement('a');
+  const nm=(get(D,'client.name')||'고객')+'_'+(get(D,'project.title')||'제안서');
+  a.href=URL.createObjectURL(blob); a.download=nm.replace(/[\\/:*?"<>|\s]+/g,'_')+(forClient?'_고객용':'_편집용')+'.html'; a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+  toast(forClient?'고객에게 보낼 파일을 저장했습니다 (편집 버튼 없음)':'편집용 파일을 저장했습니다');
+}
+$('#b-save').onclick=()=>download(false);
+$('#b-savec').onclick=()=>download(true);
+
+/* ---------- 탭 하이라이트 ---------- */
+const secs=$$('main section'); const tabs=$$('nav.tabs a');
+addEventListener('scroll',()=>{ let cur=secs[0].id; secs.forEach(s=>{ if(s.getBoundingClientRect().top<120) cur=s.id; }); tabs.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+cur)); },{passive:true});
+
+renderBinds(); renderDone(); refresh();
+try{ init3D(); update3D(); }catch(e){ console.error(e); scene=null; $('#vfail').style.display='flex'; }
+})();
+</script>
+</body>
+</html>
