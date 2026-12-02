@@ -4,7 +4,18 @@
 <meta name="robots" content="noindex, nofollow">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>인테리어 제안서</title>
+<title>더빌드탑 · 싱크대 수납장 설치 제안서 · B안</title>
+<meta name="description" content="더빌드탑 고객님 전용 페이지입니다. 3D로 둘러보시고 견적과 공사 일정을 확인해 보세요. 문의 010-5467-9349">
+<meta name="author" content="더빌드탑">
+<meta name="application-name" content="더빌드탑">
+<meta property="og:site_name" content="더빌드탑">
+<meta property="og:title" content="더빌드탑 · 싱크대 수납장 설치 제안서 · B안">
+<meta property="og:description" content="더빌드탑 고객님 전용 페이지입니다. 3D로 둘러보시고 견적과 공사 일정을 확인해 보세요. 문의 010-5467-9349">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://thebuildtop.github.io/tbt-og.png">
+<meta property="og:url" content="https://thebuildtop.github.io/c-sinkcab-b-r7k3.html">
+<link rel="icon" href="https://thebuildtop.github.io/tbt-logo.png">
+<link rel="apple-touch-icon" href="https://thebuildtop.github.io/tbt-logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
@@ -754,7 +765,7 @@ D.items.forEach((it,i)=>{ if(!it.id) it.id='i'+(i+1); if(it.checked===undefined)
 const editMode = !!D.editable || location.hash==='#edit';
 let EDITING = false;
 
-document.title = (get(D,'project.title')||'인테리어 제안서') + ' · ' + (get(D,'company.name')||'');
+document.title = (get(D,'company.name')||'더빌드탑') + ' · ' + (get(D,'project.title')||'제안서');
 
 /* ---------- 텍스트 바인딩 ---------- */
 function renderBinds(){ $$('[data-bind]').forEach(el=>{ const v=get(D,el.dataset.bind); el.textContent = v==null?'':v; }); }
