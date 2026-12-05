@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>하늘채 매일부동산 외부 리모델링 제안서 | 더빌드탑</title>
+<link rel="icon" href="../tbt-logo.png">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;700&family=IBM+Plex+Sans+KR:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 격식 있는 시공사 예산 제안, 핵심만 간결하게
+   IDEA: 대리석 바탕에 황동 선으로 마감한 A4 가로 제안서
+   PICTURE: 철거 전 / 공사 후 사진 두 장을 나란히
+   COLOUR and TYPE: 대리석 화이트 · 차콜 · 황동 골드 / Noto Serif KR, IBM Plex Sans KR, Plex Mono
+   LAYOUT: 297×210 시트 3장, 600px 아래는 한 줄 */
+:root{color-scheme:light dark;--bg:light-dark(#e7e3dc,#151412);--ink:#1f1c19;--mut:#6f675d;--line:#d9d1c4;--gold:#a8834a;--gold2:#c9a76c;--dk:#23201c;--sheet:#fbf9f5}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans KR",system-ui,sans-serif;overflow-x:clip}
+.bar{position:sticky;top:0;z-index:9;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px max(3vw,12px);background:var(--dk);color:#efe7da}
+.bar b{font:600 15px "Noto Serif KR",serif;margin-right:auto}
+.bar button{font:500 14px "IBM Plex Sans KR";min-height:40px;padding:0 14px;border-radius:6px;border:1px solid #5a4e3d;background:#2f2a24;color:#efe7da;cursor:pointer}
+.bar button.p{background:var(--gold);border-color:var(--gold);color:#1b1712}
+.msg{font-size:13px;color:#d9c7a6;width:100%}
+#doc{padding:24px max(3vw,10px) 60px;display:grid;gap:28px;justify-items:center}
+.page{container-type:inline-size;position:relative;width:min(100%,1120px);aspect-ratio:297/210;background:var(--sheet);box-shadow:0 10px 30px rgba(0,0,0,.18);overflow:hidden;
+ background-image:radial-gradient(120% 60% at 90% 0%,rgba(168,131,74,.07),transparent 60%),linear-gradient(115deg,transparent 46%,rgba(150,140,128,.08) 47%,transparent 49%)}
+.in{position:absolute;inset:4.2cqw 4.6cqw 3.6cqw;display:flex;flex-direction:column;gap:1.6cqw}
+.hd{display:flex;align-items:flex-end;justify-content:space-between;border-bottom:.12cqw solid var(--gold);padding-bottom:.8cqw}
+.hd h2{margin:0;font:700 max(20px,2.9cqw)/1.05 "Noto Serif KR",serif}
+.hd h2 small{display:block;font:500 max(11px,1cqw) "IBM Plex Mono";color:var(--gold);margin-bottom:.5cqw;letter-spacing:.08em}
+.hd span{font:500 max(11px,1cqw) "IBM Plex Mono";color:var(--mut)}
+.ft{position:absolute;left:4.6cqw;right:4.6cqw;bottom:1.4cqw;display:flex;justify-content:space-between;font:400 max(10px,.85cqw) "IBM Plex Mono";color:var(--mut)}
+[contenteditable]{outline:none;border-radius:3px}[contenteditable]:hover{background:rgba(168,131,74,.07)}
+[contenteditable]:focus-visible{outline:2px solid var(--gold2)}
+[contenteditable]:empty::before{content:attr(data-ph);color:#b3a99b}
+.cv{display:grid;grid-template-columns:1.3fr 1fr;height:100%}
+.cvl{background:var(--dk);position:relative;color:#efe7da;padding:4.6cqw}
+.cvl>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 50%}.cvl:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,18,16,.55),rgba(20,18,16,.15) 40%,rgba(20,18,16,.85))}.cvl>*{z-index:1}.cvl .kr,.cvl .brand{z-index:2}
+.cvl .brand{position:relative;font:600 max(13px,1.3cqw) "IBM Plex Mono";letter-spacing:.22em;color:var(--gold2)}
+.cvl .kr{position:absolute;left:4.6cqw;bottom:4.2cqw;font:700 max(26px,4.2cqw)/1.08 "Noto Serif KR",serif}
+.cvl .kr span{display:block;font:400 max(12px,1.2cqw) "IBM Plex Sans KR";color:#cbbda6;margin-top:1cqw}
+.cvr{padding:5cqw 4.6cqw 3.6cqw;display:flex;flex-direction:column;gap:2cqw}
+.cvr h1{margin:0;font:700 max(24px,3.2cqw)/1.15 "Noto Serif KR",serif}
+.kv{display:grid;grid-template-columns:8em 1fr;gap:.9cqw 1.4cqw;font-size:max(13px,1.2cqw);border-top:.1cqw solid var(--line);padding-top:1.8cqw;margin:0}
+.kv dt{color:var(--mut)}.kv dd{margin:0;border-bottom:.08cqw solid var(--line);padding-bottom:.3cqw}
+.who{margin-top:auto;font-size:max(12px,1.1cqw);color:var(--mut);line-height:1.7}.who b{color:var(--ink)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:2cqw;flex:1;min-height:0}
+.ph{display:flex;flex-direction:column;gap:.6cqw;min-height:0}
+.ph p{margin:0;font:600 max(12px,1cqw) "IBM Plex Sans KR";color:var(--gold)}
+.img{position:relative;flex:1;display:grid;place-items:center;background:#ece6dc;border:.1cqw solid var(--line);cursor:pointer;overflow:hidden;min-height:0;color:#9a8f80;font-size:max(12px,1.05cqw)}
+.img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.img input{position:absolute;opacity:0;width:1px;height:1px}.img.has span{display:none}
+.scope{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1cqw}
+.sc{border-top:.2cqw solid var(--gold);padding-top:.6cqw;font-size:max(12px,1cqw)}
+.sc b{display:block;font:600 max(13px,1.15cqw) "IBM Plex Sans KR"}.sc span{color:var(--mut)}
+.sc.keep{border-color:var(--line)}
+table{width:100%;border-collapse:collapse;font-size:max(13px,1.1cqw)}
+th{font:600 max(11px,.95cqw) "IBM Plex Sans KR";color:#fff;background:var(--dk);text-align:left;padding:.6cqw .8cqw}
+td{border-bottom:.08cqw solid var(--line);padding:.55cqw .8cqw}
+td.n,th.n{text-align:right;font-family:"IBM Plex Mono";white-space:nowrap}
+tr.sub td{background:#f1ece3;font-weight:600}tr.tot td{background:var(--dk);color:#fff;font-weight:600}tr.tot td.n{color:var(--gold2);font-size:1.1em}
+tr.opt td{color:var(--mut)}
+.after{background:var(--dk);color:#efe7da;padding:1.4cqw 2cqw;font-size:max(13px,1.1cqw);line-height:1.7}
+.after b{color:var(--gold2);font:600 max(14px,1.3cqw) "Noto Serif KR",serif;display:block}
+.note{font-size:max(11px,.95cqw);color:var(--mut)}
+@media(max-width:700px){.page{aspect-ratio:auto;container-type:normal}.in{position:static;padding:22px 16px 46px;gap:16px}.ft{bottom:12px;left:16px;right:16px}
+ .cv,.two{grid-template-columns:1fr}.cvl{min-height:300px}.img{min-height:220px}.scope{grid-template-columns:1fr 1fr}}
+@media print{@page{size:A4 landscape;margin:0}body{background:none}.bar{display:none}#doc{padding:0;gap:0;display:block}
+ .page{width:297mm;height:210mm;aspect-ratio:auto;box-shadow:none;break-after:page;-webkit-print-color-adjust:exact;print-color-adjust:exact}[contenteditable]:empty::before{content:""}}
+</style><style>
+.pic{position:relative;flex:1;min-height:0;border:.1cqw solid var(--line);overflow:hidden;background:#ece6dc}
+.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.pic.fit img{object-fit:contain;background:#f4f1ec}
+.cap{font:600 max(12px,1cqw) "IBM Plex Sans KR";color:var(--gold)}
+.pts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1cqw;font-size:max(12px,1.05cqw)}
+.pts div{border-top:.2cqw solid var(--gold);padding-top:.6cqw}
+.side{display:grid;grid-template-columns:1.6fr 1fr;gap:2cqw;flex:1;min-height:0}
+.prbtn{margin-left:auto}
+@media(max-width:700px){.side{grid-template-columns:1fr}.pts{grid-template-columns:1fr 1fr}.pic{min-height:200px}.pic.fit{min-height:150px}}
+</style>
+</head>
+<body>
+<div class="bar"><b>더빌드탑 · 하늘채 매일부동산 외부 리모델링 제안서</b><button class="p prbtn" id="pr">인쇄 · PDF 저장</button><div class="msg" id="msg" hidden></div></div>
+<main id="doc">
+<section class="page"><div class="cv"><div class="cvl"><img src="hero.jpg" alt="하늘채 매일부동산 시공 후 예상 모습">
+<div class="brand">THE BUILD TOP</div><div class="kr">외부 리모델링<br>제안서<span>기존 구조를 살려 깔끔하고 품격 있는 부동산 외관으로</span></div></div>
+<div class="cvr"><h1>하늘채 매일부동산<br>외부 리모델링</h1>
+<dl class="kv"><dt>고객명</dt><dd>하늘채 매일부동산 대표님</dd><dt>공사 범위</dt><dd>부동산 구간 외부 (좌측 아이스크림 매장 제외)</dd><dt>주요 공사</dt><dd>통유리 창호 · 자동문 2개소 · LED 간판 · 코너 기둥 · 광고 썬팅</dd><dt>전체 전개 폭</dt><dd>7,960mm (외부 기준)</dd><dt>공사 기간</dt><dd>약 3~4일 (실측 · 발주 기간 별도)</dd><dt>제안일</dt><dd>2026년 12월 5일</dd></dl>
+<div class="who"><b>더빌드탑</b> 대표 김종현<br>010-5467-9349 · thebuildtop.github.io<br>부산 실내외 인테리어 · 리모델링</div></div></div><div class="ft"><span>THE BUILD TOP · 더빌드탑</span><span>010-5467-9349 · thebuildtop.github.io</span><span>01 / 05</span></div></section>
+
+<section class="page"><div class="in"><div class="hd"><h2><small>BEFORE · AFTER</small>철거 전과 시공 후</h2><span>하늘채 매일부동산</span></div>
+<div class="two"><div class="ph"><p>철거 전 · 현재 모습</p><div class="pic fit"><img src="before.jpg" alt="철거 전 현재 외관"></div></div>
+<div class="ph"><p>시공 후 · 완성 예상</p><div class="pic fit"><img src="after.jpg" alt="시공 후 예상 외관"></div></div></div>
+<div class="cap">달라지는 점</div>
+<div class="pts"><div>여러 겹의 외부 간판을 하나로 정리합니다</div><div>개방감 있는 통유리로 안이 환하게 보입니다</div><div>자동문으로 손님 출입이 편해집니다</div><div>LED 간판과 조명으로 밤에도 눈에 띕니다</div><div>유리 하단 썬팅으로 매물 안내가 깔끔해집니다</div></div></div><div class="ft"><span>THE BUILD TOP · 더빌드탑</span><span>010-5467-9349 · thebuildtop.github.io</span><span>02 / 05</span></div></section>
+
+<section class="page"><div class="in"><div class="hd"><h2><small>MEASURED DRAWING</small>실측 도면과 규격</h2><span>하늘채 매일부동산</span></div>
+<div class="pic fit" style="flex:1.2"><img src="drawing.jpg" alt="실측 기준 정면도와 단면 상세"></div>
+<table><thead><tr><th>구분</th><th>규격 (mm)</th><th>내용</th></tr></thead><tbody>
+<tr><td>좌측 통유리 (자동문 포함)</td><td class="n">W 4,653 × H 2,463</td><td>알루미늄 슬림 프레임 · 강화유리</td></tr>
+<tr><td>코너 기둥</td><td class="n">300 × 2면</td><td>알루미늄 복합판 빗각 마감 · LED 라인 조명</td></tr>
+<tr><td>우측 통유리 (자동문 포함)</td><td class="n">W 2,707 × H 2,320</td><td>알루미늄 슬림 프레임 · 강화유리</td></tr>
+<tr><td>전체 전개 폭</td><td class="n">7,960</td><td>좌 · 우 높이 차이 143mm는 간판 하단 라인으로 맞춰 정리</td></tr>
+</tbody></table><div class="note">공사는 부동산 구간만 진행하며, 좌측 아이스크림 매장과 건물 구조체는 그대로 유지합니다.</div></div><div class="ft"><span>THE BUILD TOP · 더빌드탑</span><span>010-5467-9349 · thebuildtop.github.io</span><span>03 / 05</span></div></section>
+
+<section class="page"><div class="in"><div class="hd"><h2><small>ESTIMATE</small>공사 금액</h2><span>하늘채 매일부동산</span></div>
+<table><thead><tr><th class="n">No</th><th>공사 항목</th><th>규격 · 수량</th><th class="n">금액 (원)</th></tr></thead><tbody><tr><td class="n">1</td><td>기존 간판 및 외부 정리 (철거 · 폐기)</td><td>1식</td><td class="n">450,000</td></tr><tr><td class="n">2</td><td>알루미늄 통유리 창호 (좌측)</td><td>4,653 × 2,463</td><td class="n">4,180,000</td></tr><tr><td class="n">3</td><td>알루미늄 통유리 창호 (우측)</td><td>2,707 × 2,320</td><td class="n">2,720,000</td></tr><tr><td class="n">4</td><td>자동문 (슬라이딩) 설치</td><td>2개소</td><td class="n">3,600,000</td></tr><tr><td class="n">5</td><td>알루미늄 복합판 간판 (LED 포함)</td><td>전면 · 코너</td><td class="n">2,950,000</td></tr><tr><td class="n">6</td><td>코너 기둥 마감 (알루미늄 복합판)</td><td>300 × 2면</td><td class="n">680,000</td></tr><tr><td class="n">7</td><td>유리 하단 광고 썬팅</td><td>약 17.7㎡</td><td class="n">360,000</td></tr><tr><td class="n">8</td><td>전기 · 조명 (간판 · 다운라이트)</td><td>1식</td><td class="n">540,000</td></tr><tr><td class="n">9</td><td>마감 정리 (코킹 · 실리콘 · 청소)</td><td>1식</td><td class="n">150,000</td></tr>
+<tr class="tot"><td colspan="3">합계 (VAT 포함)</td><td class="n">15,630,000</td></tr></tbody></table>
+<div class="note">현장 상황과 선택하시는 자재 사양에 따라 금액이 달라질 수 있습니다. 견적 유효기간은 제안일로부터 30일입니다.</div>
+<div class="after"><b>계약이 확정되면 상세 자료를 세밀하게 보내 드립니다</b>창호 · 자동문 제작 도면, 간판 시안, 항목별 상세 견적과 공사 일정을 정리해 드립니다.</div></div><div class="ft"><span>THE BUILD TOP · 더빌드탑</span><span>010-5467-9349 · thebuildtop.github.io</span><span>04 / 05</span></div></section>
+
+<section class="page"><div class="in"><div class="hd"><h2><small>PROCESS</small>공사 진행과 기대 효과</h2><span>하늘채 매일부동산</span></div>
+<div class="side"><div class="pic fit"><img src="process.jpg" alt="공사 진행 순서, 일정표, 기대 효과"></div>
+<div class="ph"><p>저녁 조명 분위기 (참고 시안)</p><div class="pic"><img src="cover.jpg" alt="저녁 조명이 켜진 외관 참고 시안"></div></div></div>
+<div class="note">간판과 창호는 제작 기간이 5~7일 걸립니다. 현장 공사는 철거부터 마감까지 약 3~4일이며, 영업에 지장이 적도록 일정을 맞춰 드립니다.</div></div><div class="ft"><span>THE BUILD TOP · 더빌드탑</span><span>010-5467-9349 · thebuildtop.github.io</span><span>05 / 05</span></div></section>
+</main>
+<script>{const b=document.getElementById('pr'),m=document.getElementById('msg');b.onclick=()=>{try{window.print()}catch(e){}setTimeout(()=>{m.hidden=false;m.textContent='인쇄 창에서 대상: PDF로 저장, 용지 A4 가로, 배경 그래픽 켜기를 선택해 주세요.'},500)}}</script>
+</body></html>
