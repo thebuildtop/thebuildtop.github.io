@@ -4,115 +4,314 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
-<title>하늘채 매일부동산 외부 리모델링 제안서 | 더빌드탑</title>
+<title>하늘채 매일부동산 외관 리디자인 제안 | 더빌드탑</title>
+<meta name="description" content="실제 현장 사진을 바탕으로 한 하늘채 매일부동산 매장 전면 리디자인 시안 — 더빌드탑">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="더빌드탑">
+<meta property="og:title" content="하늘채 매일부동산 외관 리디자인 제안 | 더빌드탑">
+<meta property="og:description" content="건물은 그대로, 매장 전면만 새롭게. 현장 사진 기반 시안과 공사 범위·일정을 정리했습니다.">
+<meta property="og:image" content="https://thebuildtop.github.io/haneul/og.jpg">
+<meta property="og:url" content="https://thebuildtop.github.io/haneul/">
 <link rel="icon" href="../tbt-logo.png">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;700&family=IBM+Plex+Sans+KR:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-/* VOICE: 격식 있는 시공사 예산 제안, 핵심만 간결하게
-   IDEA: 대리석 바탕에 황동 선으로 마감한 A4 가로 제안서
-   PICTURE: 철거 전 / 공사 후 사진 두 장을 나란히
-   COLOUR and TYPE: 대리석 화이트 · 차콜 · 황동 골드 / Noto Serif KR, IBM Plex Sans KR, Plex Mono
-   LAYOUT: 297×210 시트 3장, 600px 아래는 한 줄 */
-:root{color-scheme:light dark;--bg:light-dark(#e7e3dc,#151412);--ink:#1f1c19;--mut:#6f675d;--line:#d9d1c4;--gold:#a8834a;--gold2:#c9a76c;--dk:#23201c;--sheet:#fbf9f5}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{--bg:#f8f6f1;--paper:#fff;--ink:#23211e;--mut:#6c655c;--line:#e4ddd0;--gold:#c4a06a;--bronze:#8a6a32;--dk:#1d1c1a}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans KR",system-ui,sans-serif;overflow-x:clip}
-.bar{position:sticky;top:0;z-index:9;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px max(3vw,12px);background:var(--dk);color:#efe7da}
-.bar b{font:600 15px "Noto Serif KR",serif;margin-right:auto}
-.bar button{font:500 14px "IBM Plex Sans KR";min-height:40px;padding:0 14px;border-radius:6px;border:1px solid #5a4e3d;background:#2f2a24;color:#efe7da;cursor:pointer}
-.bar button.p{background:var(--gold);border-color:var(--gold);color:#1b1712}
-.msg{font-size:13px;color:#d9c7a6;width:100%}
-#doc{padding:24px max(3vw,10px) 60px;display:grid;gap:28px;justify-items:center}
-.page{container-type:inline-size;position:relative;width:min(100%,1120px);aspect-ratio:297/210;background:var(--sheet);box-shadow:0 10px 30px rgba(0,0,0,.18);overflow:hidden;
- background-image:radial-gradient(120% 60% at 90% 0%,rgba(168,131,74,.07),transparent 60%),linear-gradient(115deg,transparent 46%,rgba(150,140,128,.08) 47%,transparent 49%)}
-.in{position:absolute;inset:4.2cqw 4.6cqw 3.6cqw;display:flex;flex-direction:column;gap:1.6cqw}
-.hd{display:flex;align-items:flex-end;justify-content:space-between;border-bottom:.12cqw solid var(--gold);padding-bottom:.8cqw}
-.hd h2{margin:0;font:700 max(20px,2.9cqw)/1.05 "Noto Serif KR",serif}
-.hd h2 small{display:block;font:500 max(11px,1cqw) "IBM Plex Mono";color:var(--gold);margin-bottom:.5cqw;letter-spacing:.08em}
-.hd span{font:500 max(11px,1cqw) "IBM Plex Mono";color:var(--mut)}
-.ft{position:absolute;left:4.6cqw;right:4.6cqw;bottom:1.4cqw;display:flex;justify-content:space-between;font:400 max(10px,.85cqw) "IBM Plex Mono";color:var(--mut)}
-[contenteditable]{outline:none;border-radius:3px}[contenteditable]:hover{background:rgba(168,131,74,.07)}
-[contenteditable]:focus-visible{outline:2px solid var(--gold2)}
-[contenteditable]:empty::before{content:attr(data-ph);color:#b3a99b}
-.cv{display:grid;grid-template-columns:1.3fr 1fr;height:100%}
-.cvl{background:var(--dk);position:relative;color:#efe7da;padding:4.6cqw}
-.cvl>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 50%}.cvl:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,18,16,.55),rgba(20,18,16,.15) 40%,rgba(20,18,16,.85))}.cvl>*{z-index:1}.cvl .kr,.cvl .brand{z-index:2}
-.cvl .brand{position:relative;font:600 max(13px,1.3cqw) "IBM Plex Mono";letter-spacing:.22em;color:var(--gold2)}
-.cvl .kr{position:absolute;left:4.6cqw;bottom:4.2cqw;font:700 max(26px,4.2cqw)/1.08 "Noto Serif KR",serif}
-.cvl .kr span{display:block;font:400 max(12px,1.2cqw) "IBM Plex Sans KR";color:#cbbda6;margin-top:1cqw}
-.cvr{padding:5cqw 4.6cqw 3.6cqw;display:flex;flex-direction:column;gap:2cqw}
-.cvr h1{margin:0;font:700 max(24px,3.2cqw)/1.15 "Noto Serif KR",serif}
-.kv{display:grid;grid-template-columns:8em 1fr;gap:.9cqw 1.4cqw;font-size:max(13px,1.2cqw);border-top:.1cqw solid var(--line);padding-top:1.8cqw;margin:0}
-.kv dt{color:var(--mut)}.kv dd{margin:0;border-bottom:.08cqw solid var(--line);padding-bottom:.3cqw}
-.who{margin-top:auto;font-size:max(12px,1.1cqw);color:var(--mut);line-height:1.7}.who b{color:var(--ink)}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:2cqw;flex:1;min-height:0}
-.ph{display:flex;flex-direction:column;gap:.6cqw;min-height:0}
-.ph p{margin:0;font:600 max(12px,1cqw) "IBM Plex Sans KR";color:var(--gold)}
-.img{position:relative;flex:1;display:grid;place-items:center;background:#ece6dc;border:.1cqw solid var(--line);cursor:pointer;overflow:hidden;min-height:0;color:#9a8f80;font-size:max(12px,1.05cqw)}
-.img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.img input{position:absolute;opacity:0;width:1px;height:1px}.img.has span{display:none}
-.scope{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1cqw}
-.sc{border-top:.2cqw solid var(--gold);padding-top:.6cqw;font-size:max(12px,1cqw)}
-.sc b{display:block;font:600 max(13px,1.15cqw) "IBM Plex Sans KR"}.sc span{color:var(--mut)}
-.sc.keep{border-color:var(--line)}
-table{width:100%;border-collapse:collapse;font-size:max(13px,1.1cqw)}
-th{font:600 max(11px,.95cqw) "IBM Plex Sans KR";color:#fff;background:var(--dk);text-align:left;padding:.6cqw .8cqw}
-td{border-bottom:.08cqw solid var(--line);padding:.55cqw .8cqw}
-td.n,th.n{text-align:right;font-family:"IBM Plex Mono";white-space:nowrap}
-tr.sub td{background:#f1ece3;font-weight:600}tr.tot td{background:var(--dk);color:#fff;font-weight:600}tr.tot td.n{color:var(--gold2);font-size:1.1em}
-tr.opt td{color:var(--mut)}
-.after{background:var(--dk);color:#efe7da;padding:1.4cqw 2cqw;font-size:max(13px,1.1cqw);line-height:1.7}
-.after b{color:var(--gold2);font:600 max(14px,1.3cqw) "Noto Serif KR",serif;display:block}
-.note{font-size:max(11px,.95cqw);color:var(--mut)}
-@media(max-width:700px){.page{aspect-ratio:auto;container-type:normal}.in{position:static;padding:22px 16px 46px;gap:16px}.ft{bottom:12px;left:16px;right:16px}
- .cv,.two{grid-template-columns:1fr}.cvl{min-height:300px}.img{min-height:220px}.scope{grid-template-columns:1fr 1fr}}
-@media print{@page{size:A4 landscape;margin:0}body{background:none}.bar{display:none}#doc{padding:0;gap:0;display:block}
- .page{width:297mm;height:210mm;aspect-ratio:auto;box-shadow:none;break-after:page;-webkit-print-color-adjust:exact;print-color-adjust:exact}[contenteditable]:empty::before{content:""}}
-</style><style>
-.pic{position:relative;flex:1;min-height:0;border:.1cqw solid var(--line);overflow:hidden;background:#ece6dc}
-.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.pic.fit img{object-fit:contain;background:#f4f1ec}
-.cap{font:600 max(12px,1cqw) "IBM Plex Sans KR";color:var(--gold)}
-.pts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1cqw;font-size:max(12px,1.05cqw)}
-.pts div{border-top:.2cqw solid var(--gold);padding-top:.6cqw}
-.side{display:grid;grid-template-columns:1.6fr 1fr;gap:2cqw;flex:1;min-height:0}
-.prbtn{margin-left:auto}
-@media(max-width:700px){.side{grid-template-columns:1fr}.pts{grid-template-columns:1fr 1fr}.pic{min-height:200px}.pic.fit{min-height:150px}}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans KR",system-ui,sans-serif;word-break:keep-all;-webkit-text-size-adjust:100%}
+img{display:block;max-width:100%}
+.serif{font-family:"Noto Serif KR",serif}
+/* top bar */
+.bar{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:8px;padding:10px max(4vw,14px);background:rgba(29,28,26,.96);color:#efe7da;backdrop-filter:blur(6px)}
+.bar .brand{display:flex;align-items:center;gap:8px;margin-right:auto;font:600 15px "Noto Serif KR",serif;letter-spacing:.02em}
+.bar .brand img{width:22px;height:22px;border-radius:4px;background:#fff}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:0 14px;border-radius:6px;font:500 14px "Noto Sans KR";text-decoration:none;border:1px solid #5a4e3d;background:#2f2a24;color:#efe7da;cursor:pointer;white-space:nowrap}
+.btn.gold{background:var(--gold);border-color:var(--gold);color:#1b1712}
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(380px,.85fr) 1.3fr;min-height:min(88vh,720px);color:#fff;background:var(--dk)}
+.hero .ph{position:relative;overflow:hidden}
+.hero .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:58% 55%}
+.hero .ph span{position:absolute;right:14px;bottom:12px;font-size:12.5px;color:#fff;background:rgba(0,0,0,.45);padding:4px 10px;border-radius:30px}
+.hero .in{display:flex;flex-direction:column;justify-content:center;padding:56px max(4vw,22px) 48px max(5vw,22px)}
+.kicker{display:inline-block;font-size:14px;color:#e2c891;letter-spacing:.04em;padding-top:14px;border-top:2px solid var(--gold);margin-bottom:18px}
+.hero h1{margin:0 0 18px;font:400 clamp(32px,4.4vw,56px)/1.22 "Noto Serif KR",serif}
+.hero p.lead{margin:0 0 26px;font-size:clamp(16px,1.8vw,19px);color:#eee;max-width:30em}
+.meta{display:grid;grid-template-columns:1fr 1fr;gap:14px 24px;font-size:14px;color:#d9d3c8;border-top:1px solid rgba(255,255,255,.22);padding-top:16px;max-width:760px}
+.meta b{display:block;color:#fff;font-weight:500;font-size:15px}
+/* sections */
+section.s{width:min(1120px,100%);margin:0 auto;padding:72px max(5vw,18px) 8px}
+.hd{display:flex;align-items:baseline;gap:14px;border-top:1px solid var(--gold);padding-top:18px;margin-bottom:8px}
+.hd .no{font:500 14px "Noto Sans KR";color:var(--bronze);letter-spacing:.06em}
+.hd h2{margin:0;font:400 clamp(26px,3.4vw,38px)/1.3 "Noto Serif KR",serif}
+.sub{margin:0 0 28px;color:var(--mut);font-size:16px}
+.note{font-size:13.5px;color:var(--mut);margin:16px 0 0}
+/* before/after */
+.ba{display:grid;grid-template-columns:1fr 1.45fr;gap:18px;align-items:stretch}
+.ba figure{margin:0;background:var(--paper);border:1px solid var(--line);display:flex;flex-direction:column}
+.ba figure img{width:100%;aspect-ratio:16/10;object-fit:cover;flex:1}
+.ba figcaption{padding:12px 16px;font-size:14px;display:flex;justify-content:space-between;gap:10px}
+.ba figcaption b{font-weight:700}
+.ba .af figcaption b{color:var(--bronze)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:22px}
+.box{background:var(--paper);border:1px solid var(--line);padding:22px 24px}
+.box h3{margin:0 0 10px;font:500 15px "Noto Sans KR";color:var(--bronze)}
+.box ul{margin:0;padding-left:1.1em}
+.box li{margin:3px 0}
+/* design cards */
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{background:var(--paper);border:1px solid #dcc59b;padding:22px 22px 24px}
+.card small{display:block;color:var(--bronze);font-size:13px;margin-bottom:4px}
+.card h3{margin:0 0 8px;font:500 20px/1.4 "Noto Serif KR",serif}
+.card p{margin:0;color:var(--mut);font-size:15px}
+.sign{margin-top:18px;display:grid;grid-template-columns:1.6fr 1fr;gap:16px}
+.sign figure{margin:0;position:relative;border:1px solid var(--line);overflow:hidden;background:#222}
+.sign figure img{width:100%;height:100%;object-fit:cover;aspect-ratio:2.3/1}
+.sign figure.m img{aspect-ratio:auto}
+.sign figcaption{position:absolute;left:0;bottom:0;right:0;padding:10px 14px;font-size:13px;color:#fff;background:linear-gradient(0deg,rgba(0,0,0,.65),transparent)}
+/* scope */
+.scope{display:grid;grid-template-columns:1fr 1fr;column-gap:48px}
+.scope div{display:flex;gap:14px;padding:15px 0;border-bottom:1px solid var(--line)}
+.scope .n{font:700 15px "Noto Sans KR";color:var(--bronze);min-width:24px}
+.scope b{color:var(--bronze);font-weight:700;margin-right:6px;white-space:nowrap}
+table{width:100%;border-collapse:collapse;background:var(--paper);font-size:15px}
+th{background:#2a2826;color:#f2ece2;font-weight:500;text-align:left;padding:12px 16px}
+td{padding:12px 16px;border-bottom:1px solid var(--line);vertical-align:top}
+td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.tw{overflow-x:auto;margin-top:26px;border:1px solid var(--line)}
+.tw caption{caption-side:top;text-align:left;padding:0 0 10px;font:500 15px "Noto Sans KR";color:var(--ink)}
+/* schedule */
+.sched{display:grid;grid-template-columns:300px 1fr;gap:24px;align-items:start}
+.days{background:var(--paper);border:1px solid #dcc59b;padding:30px 24px;text-align:center}
+.days .big{font:400 64px/1 "Noto Serif KR",serif}
+.days .u{color:var(--bronze);font-size:18px;margin:8px 0 18px}
+.days dl{margin:0;border-top:1px solid var(--line);padding-top:14px;display:grid;grid-template-columns:auto auto;justify-content:center;gap:6px 14px;font-size:14.5px;text-align:left}
+.days dt{color:var(--mut)}.days dd{margin:0;font-weight:500}
+.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:46px 120px 1fr;gap:10px;padding:14px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.steps li:before{content:counter(s,decimal-leading-zero);font:500 15px "Noto Sans KR";color:var(--bronze)}
+.steps b{font-weight:700}
+.steps span{color:var(--mut);font-size:15px}
+.pts{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:22px}
+.pts div{background:var(--paper);border:1px solid var(--line);padding:16px 18px;font-size:14.5px;color:var(--mut)}
+.pts b{display:block;color:var(--ink);font-weight:500;margin-bottom:2px;font-size:15.5px}
+/* decide */
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chips span{background:var(--paper);border:1px solid #dcc59b;padding:9px 16px;border-radius:40px;font-size:15px}
+/* closing */
+.close{margin-top:80px;background:var(--dk);color:#efe7da;display:grid;grid-template-columns:1.2fr 1fr}
+.close .tx{padding:64px max(5vw,18px) 56px;max-width:640px;margin-left:auto}
+.close .kicker{color:#e2c891}
+.close h2{margin:0 0 20px;font:400 clamp(28px,3.6vw,40px)/1.35 "Noto Serif KR",serif;color:#fff}
+.close ol{margin:0 0 28px;padding-left:1.3em;color:#ddd5c8}
+.close ol li{margin:4px 0}
+.promise{border:1px solid #6b5a3e;background:rgba(196,160,106,.08);padding:18px 20px;margin-bottom:28px}
+.promise b{display:block;color:#e8cf9c;font:500 17px "Noto Serif KR",serif;margin-bottom:6px}
+.promise p{margin:0;font-size:15px;color:#d6cec2}
+.contact{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.contact .who{width:100%;font-size:14.5px;color:#cfc6b8;margin-bottom:6px}
+.contact .who b{color:#fff;font-size:17px;font-weight:500}
+.close .ph{position:relative;min-height:340px}
+.close .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+footer{background:#141312;color:#8c8478;font-size:13px;text-align:center;padding:22px 16px}
+@media screen and (max-width:820px){
+ .ba,.two,.sign,.scope,.sched,.close{grid-template-columns:1fr}
+ .cards,.pts{grid-template-columns:1fr 1fr}
+ .close .tx{margin:0;max-width:none}
+ .close .ph{min-height:220px;order:-1}
+ .steps li{grid-template-columns:38px 1fr}
+ .steps span{grid-column:2}
+ section.s{padding-top:56px}
+ .hero{grid-template-columns:1fr;min-height:0}
+ .hero .ph{order:-1;aspect-ratio:4/3.2}
+ .hero .ph img{object-position:60% 55%}
+ .hero .in{padding:30px 20px 36px}
+ .ba figcaption{flex-wrap:wrap}
+ .tw{border:0}
+ .tw table,.tw tbody,.tw tr,.tw td{display:block;width:100%}
+ .tw thead{display:none}
+ .tw tr{border:1px solid var(--line);background:var(--paper);margin-bottom:10px;padding:6px 0}
+ .tw td{border:0;padding:4px 16px}
+ .tw td:first-child{font-weight:700;padding-top:8px}
+ .tw td.num{color:var(--bronze)}
+}
+@media screen and (max-width:520px){
+ .cards,.pts{grid-template-columns:1fr}
+ .bar .brand span{display:none}
+ .btn{padding:0 11px;font-size:13.5px}
+ .days .big{font-size:54px}
+}
+@media print{
+ @page{size:A4 landscape;margin:10mm 12mm}
+ body{background:#fff;font-size:12px;line-height:1.55}
+ .sub{margin-bottom:14px}
+ .hd h2{font-size:26px}
+ .ba figure img{aspect-ratio:16/8.2}
+ footer{display:none}
+ .note{margin-top:8px;font-size:11px}
+ #decide{padding-top:6mm}
+ .days .big{font-size:52px}
+ .two{margin-top:12px}.box{padding:14px 18px}
+ .card{padding:14px 16px}.card h3{font-size:16px}.card p{font-size:12.5px}
+ .sign figure img{aspect-ratio:3/1}.sign figure.m img{aspect-ratio:auto;height:100%}
+ .scope div{padding:8px 0}.tw{margin-top:14px}td,th{padding:7px 12px}
+ .steps li{padding:8px 0}.days{padding:20px}.pts{margin-top:12px}.pts div{padding:10px 14px}
+ #decide{break-before:avoid}
+ .bar,.noprint{display:none!important}
+ .hero{min-height:0;height:185mm;grid-template-columns:.9fr 1.3fr;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .hero .ph{order:0;aspect-ratio:auto}
+ section.s{padding:8mm 0 0;break-inside:auto}
+ section.s.pb{break-before:page}
+ .card,.box,.ba figure,.days,.pts div,tr,.steps li,.scope div{break-inside:avoid}
+ .close{break-before:page;-webkit-print-color-adjust:exact;print-color-adjust:exact;margin-top:0;height:185mm}
+ .close .tx{padding:36px 40px}
+ th,.chips span{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
 </style>
 </head>
 <body>
-<div class="bar"><b>더빌드탑 · 하늘채 매일부동산 외부 리모델링 제안서</b><button class="p prbtn" id="pr">인쇄 · PDF 저장</button><div class="msg" id="msg" hidden></div></div>
-<main id="doc">
-<section class="page"><div class="cv"><div class="cvl"><img src="hero.jpg" alt="하늘채 매일부동산 시공 후 예상 모습">
-<div class="brand">THE BUILD TOP</div><div class="kr">외부 리모델링<br>제안서<span>기존 구조를 살려 깔끔하고 품격 있는 부동산 외관으로</span></div></div>
-<div class="cvr"><h1>하늘채 매일부동산<br>외부 리모델링</h1>
-<dl class="kv"><dt>고객명</dt><dd>하늘채 매일부동산 대표님</dd><dt>공사 범위</dt><dd>부동산 구간 외부 (좌측 아이스크림 매장 제외)</dd><dt>주요 공사</dt><dd>통유리 창호 · 자동문 2개소 · LED 간판 · 코너 기둥 · 광고 썬팅</dd><dt>전체 전개 폭</dt><dd>7,960mm (외부 기준)</dd><dt>공사 기간</dt><dd>약 3~4일 (실측 · 발주 기간 별도)</dd><dt>제안일</dt><dd>2026년 12월 5일</dd></dl>
-<div class="who"><b>더빌드탑</b> 대표 김종현<br>010-5467-9349 · thebuildtop.github.io<br>부산 실내외 인테리어 · 리모델링</div></div></div><div class="ft"><span>THE BUILD TOP · 더빌드탑</span><span>010-5467-9349 · thebuildtop.github.io</span><span>01 / 05</span></div></section>
 
-<section class="page"><div class="in"><div class="hd"><h2><small>BEFORE · AFTER</small>철거 전과 시공 후</h2><span>하늘채 매일부동산</span></div>
-<div class="two"><div class="ph"><p>철거 전 · 현재 모습</p><div class="pic fit"><img src="before.jpg" alt="철거 전 현재 외관"></div></div>
-<div class="ph"><p>시공 후 · 완성 예상</p><div class="pic fit"><img src="after.jpg" alt="시공 후 예상 외관"></div></div></div>
-<div class="cap">달라지는 점</div>
-<div class="pts"><div>여러 겹의 외부 간판을 하나로 정리합니다</div><div>개방감 있는 통유리로 안이 환하게 보입니다</div><div>자동문으로 손님 출입이 편해집니다</div><div>LED 간판과 조명으로 밤에도 눈에 띕니다</div><div>유리 하단 썬팅으로 매물 안내가 깔끔해집니다</div></div></div><div class="ft"><span>THE BUILD TOP · 더빌드탑</span><span>010-5467-9349 · thebuildtop.github.io</span><span>02 / 05</span></div></section>
+<div class="bar">
+ <div class="brand"><img src="../tbt-logo.png" alt=""><span>더빌드탑 · </span>외관 리디자인 제안</div>
+ <a class="btn gold" href="tel:01054679349">전화 상담</a>
+ <button class="btn noprint" onclick="window.print()">PDF 저장</button>
+</div>
 
-<section class="page"><div class="in"><div class="hd"><h2><small>MEASURED DRAWING</small>실측 도면과 규격</h2><span>하늘채 매일부동산</span></div>
-<div class="pic fit" style="flex:1.2"><img src="drawing.jpg" alt="실측 기준 정면도와 단면 상세"></div>
-<table><thead><tr><th>구분</th><th>규격 (mm)</th><th>내용</th></tr></thead><tbody>
-<tr><td>좌측 통유리 (자동문 포함)</td><td class="n">W 4,653 × H 2,463</td><td>알루미늄 슬림 프레임 · 강화유리</td></tr>
-<tr><td>코너 기둥</td><td class="n">300 × 2면</td><td>알루미늄 복합판 빗각 마감 · LED 라인 조명</td></tr>
-<tr><td>우측 통유리 (자동문 포함)</td><td class="n">W 2,707 × H 2,320</td><td>알루미늄 슬림 프레임 · 강화유리</td></tr>
-<tr><td>전체 전개 폭</td><td class="n">7,960</td><td>좌 · 우 높이 차이 143mm는 간판 하단 라인으로 맞춰 정리</td></tr>
-</tbody></table><div class="note">공사는 부동산 구간만 진행하며, 좌측 아이스크림 매장과 건물 구조체는 그대로 유지합니다.</div></div><div class="ft"><span>THE BUILD TOP · 더빌드탑</span><span>010-5467-9349 · thebuildtop.github.io</span><span>03 / 05</span></div></section>
+<header class="hero">
+ <div class="in">
+  <div class="kicker">THE BUILD TOP · 외관 리디자인 제안</div>
+  <h1>하늘채 매일부동산<br>외관 리디자인</h1>
+  <p class="lead">건물과 주변 풍경은 그대로 두고, 부동산 매장 전면만 품격 있게 새로 단장하는 제안입니다.</p>
+  <div class="meta">
+   <div>고객<b>하늘채 매일부동산 대표님</b></div>
+   <div>공사 구간<b>부동산 매장 전면 (전개 폭 약 7,960mm)</b></div>
+   <div>예상 기간<b>약 7~10일 (현장 시공 3~4일)</b></div>
+   <div>제안일<b>2026. 12. 6.</b></div>
+  </div>
+ </div>
+ <div class="ph"><img src="redesign.jpg" alt="하늘채 매일부동산 외관 리디자인 시안 — 아이보리 파사드와 하늘채 LED 채널문자, 통유리 전면"><span>현장 사진 기반 리디자인 시안</span></div>
+</header>
 
-<section class="page"><div class="in"><div class="hd"><h2><small>ESTIMATE</small>공사 금액</h2><span>하늘채 매일부동산</span></div>
-<table><thead><tr><th class="n">No</th><th>공사 항목</th><th>규격 · 수량</th><th class="n">금액 (원)</th></tr></thead><tbody><tr><td class="n">1</td><td>기존 간판 및 외부 정리 (철거 · 폐기)</td><td>1식</td><td class="n">450,000</td></tr><tr><td class="n">2</td><td>알루미늄 통유리 창호 (좌측)</td><td>4,653 × 2,463</td><td class="n">4,180,000</td></tr><tr><td class="n">3</td><td>알루미늄 통유리 창호 (우측)</td><td>2,707 × 2,320</td><td class="n">2,720,000</td></tr><tr><td class="n">4</td><td>자동문 (슬라이딩) 설치</td><td>2개소</td><td class="n">3,600,000</td></tr><tr><td class="n">5</td><td>알루미늄 복합판 간판 (LED 포함)</td><td>전면 · 코너</td><td class="n">2,950,000</td></tr><tr><td class="n">6</td><td>코너 기둥 마감 (알루미늄 복합판)</td><td>300 × 2면</td><td class="n">680,000</td></tr><tr><td class="n">7</td><td>유리 하단 광고 썬팅</td><td>약 17.7㎡</td><td class="n">360,000</td></tr><tr><td class="n">8</td><td>전기 · 조명 (간판 · 다운라이트)</td><td>1식</td><td class="n">540,000</td></tr><tr><td class="n">9</td><td>마감 정리 (코킹 · 실리콘 · 청소)</td><td>1식</td><td class="n">150,000</td></tr>
-<tr class="tot"><td colspan="3">합계 (VAT 포함)</td><td class="n">15,630,000</td></tr></tbody></table>
-<div class="note">현장 상황과 선택하시는 자재 사양에 따라 금액이 달라질 수 있습니다. 견적 유효기간은 제안일로부터 30일입니다.</div>
-<div class="after"><b>계약이 확정되면 상세 자료를 세밀하게 보내 드립니다</b>창호 · 자동문 제작 도면, 간판 시안, 항목별 상세 견적과 공사 일정을 정리해 드립니다.</div></div><div class="ft"><span>THE BUILD TOP · 더빌드탑</span><span>010-5467-9349 · thebuildtop.github.io</span><span>04 / 05</span></div></section>
+<main>
+<section class="s" id="ba">
+ <div class="hd"><span class="no">01</span><h2>건물은 그대로, 매장 전면만 새롭게</h2></div>
+ <p class="sub">실제 현장 사진의 구조와 원근을 그대로 살리고, 부동산 매장 구간만 다시 디자인했습니다.</p>
+ <div class="ba">
+  <figure><img src="before.jpg" alt="현재 매장 전면 — 여러 겹의 간판과 게시물"><figcaption><b>현재 모습</b><span>간판·게시물이 겹겹이 붙은 상태</span></figcaption></figure>
+  <figure class="af"><img src="redesign.jpg" alt="리디자인 시안"><figcaption><b>리디자인 시안</b><span>아이보리 파사드 · 통유리 · LED 채널문자</span></figcaption></figure>
+ </div>
+ <div class="two">
+  <div class="box"><h3>그대로 유지합니다</h3><ul>
+   <li>건물 외벽·층고·2층 창호 위치</li>
+   <li>전신주·전선·도로·보도</li>
+   <li>주차장 출입구, 옆 아이스크림 매장 등 인접 점포</li></ul></div>
+  <div class="box"><h3>새롭게 바뀝니다</h3><ul>
+   <li>기존 샷시·간판·게시물을 정리하고 전면 통유리로</li>
+   <li>웜아이보리 파사드 + 딥차콜 프레임</li>
+   <li>자동 슬라이딩도어로 편안한 출입</li>
+   <li>하늘채 LED 채널문자와 깔끔한 보조 표기</li></ul></div>
+ </div>
+ <p class="note">※ 현장 사진에 합성한 개념 시안입니다. 매장 앞 전신주는 그대로 있어 측면 간판 일부가 보는 각도에 따라 가려질 수 있으며, 문자 배치는 최종 확정 때 이를 고려해 조정합니다.</p>
+</section>
 
-<section class="page"><div class="in"><div class="hd"><h2><small>PROCESS</small>공사 진행과 기대 효과</h2><span>하늘채 매일부동산</span></div>
-<div class="side"><div class="pic fit"><img src="process.jpg" alt="공사 진행 순서, 일정표, 기대 효과"></div>
-<div class="ph"><p>저녁 조명 분위기 (참고 시안)</p><div class="pic"><img src="cover.jpg" alt="저녁 조명이 켜진 외관 참고 시안"></div></div></div>
-<div class="note">간판과 창호는 제작 기간이 5~7일 걸립니다. 현장 공사는 철거부터 마감까지 약 3~4일이며, 영업에 지장이 적도록 일정을 맞춰 드립니다.</div></div><div class="ft"><span>THE BUILD TOP · 더빌드탑</span><span>010-5467-9349 · thebuildtop.github.io</span><span>05 / 05</span></div></section>
+<section class="s pb" id="design">
+ <div class="hd"><span class="no">02</span><h2>파사드 · 간판 · 문자 디자인</h2></div>
+ <p class="sub">절제된 프리미엄 주거 브랜드의 이미지를 기준으로, 재료와 정보의 순서를 차분하게 정리했습니다.</p>
+ <div class="cards">
+  <div class="card"><small>01 파사드</small><h3>웜아이보리 마감판</h3><p>딥차콜 무광 프레임과 샴페인 브론즈 포인트로 기존의 복잡한 색을 하나의 톤으로 정돈합니다.</p></div>
+  <div class="card"><small>02 메인 간판</small><h3>하늘채 LED 채널문자</h3><p>뉴트럴 화이트 입체 문자로 멀리서도 또렷하게, 밤에도 품위 있게 읽힙니다.</p></div>
+  <div class="card"><small>03 보조 표기</small><h3>매일부동산 · 공인중개사</h3><p>상호, 업종, 전화번호 501-0552를 아크릴 스카시로 작게 정리해 브랜드가 돋보이게 합니다.</p></div>
+  <div class="card"><small>04 출입구</small><h3>통유리 + 자동문</h3><p>기존 개구부를 기준으로 유리면을 넓히고 자동 슬라이딩도어를 적용해 개방감과 편의를 높입니다.</p></div>
+  <div class="card"><small>05 유리 시트</small><h3>하단 매물 안내 시트</h3><p>유리 하단에 반투명 시트와 매물 안내 공간을 단정하게 구성해 홍보와 시선 차단을 함께 챙깁니다.</p></div>
+  <div class="card"><small>06 조명</small><h3>균일한 백색 LED</h3><p>눈부심을 줄이고 보행자와 차량 시야에서 안정적으로 읽히도록 밝기와 점등 시간을 맞춥니다.</p></div>
+ </div>
+ <div class="sign">
+  <figure><img src="sign.jpg" alt="간판 확대 시안"><figcaption>간판 확대 — 하늘채 채널문자 · 매일부동산 · 501-0552</figcaption></figure>
+  <figure class="m"><img src="material.jpg" alt="웜아이보리 마감판과 브론즈 트림 질감 참고 이미지"><figcaption>마감 질감 참고 — 아이보리 판 + 브론즈 트림</figcaption></figure>
+ </div>
+ <p class="note">※ 문자 크기와 색온도는 재료 샘플을 직접 보신 뒤 최종 확정합니다.</p>
+</section>
+
+<section class="s pb" id="scope">
+ <div class="hd"><span class="no">03</span><h2>공사 범위</h2></div>
+ <p class="sub">철거부터 최종 점검까지, 매장 전면에서 진행되는 공사를 정리했습니다.</p>
+ <div class="scope">
+  <div><span class="n">01</span><p style="margin:0"><b>철거</b>기존 간판·샷시·유리·게시물 철거 및 반출</p></div>
+  <div><span class="n">02</span><p style="margin:0"><b>보양</b>외벽·개구부 상태 확인, 보도와 실내 보양</p></div>
+  <div><span class="n">03</span><p style="margin:0"><b>프레임</b>신규 금속 프레임과 보강 철물 설치</p></div>
+  <div><span class="n">04</span><p style="margin:0"><b>마감판</b>웜아이보리 마감판과 브론즈 포인트 트림, 코너 기둥 마감</p></div>
+  <div><span class="n">05</span><p style="margin:0"><b>통유리</b>전면 강화 통유리 시공</p></div>
+  <div><span class="n">06</span><p style="margin:0"><b>자동문</b>센서·컨트롤러·안전장치 포함 설치</p></div>
+  <div><span class="n">07</span><p style="margin:0"><b>간판</b>하늘채 채널문자, 매일부동산 보조 표기</p></div>
+  <div><span class="n">08</span><p style="margin:0"><b>문자·시트</b>공인중개사·전화번호 아크릴 스카시, 유리 하단 시트</p></div>
+  <div><span class="n">09</span><p style="margin:0"><b>전기</b>전원장치·배선·타이머·점등 제어</p></div>
+  <div><span class="n">10</span><p style="margin:0"><b>마감</b>실리콘·코킹·방수·부분 도장·청소·최종 점검</p></div>
+ </div>
+ <div class="tw"><table>
+  <thead><tr><th>구분 (1차 실측 기준)</th><th>규격 (mm)</th><th>내용</th></tr></thead>
+  <tbody>
+   <tr><td>좌측 면 통유리 (출입구 포함)</td><td class="num">W 4,653 × H 2,463</td><td>슬림 프레임 · 강화유리 · 자동 슬라이딩도어</td></tr>
+   <tr><td>코너 기둥</td><td class="num">300 × 2면</td><td>마감판 감싸기 · 브론즈 트림</td></tr>
+   <tr><td>우측 면 통유리</td><td class="num">W 2,707 × H 2,320</td><td>슬림 프레임 · 강화유리</td></tr>
+   <tr><td>전체 전개 폭</td><td class="num">약 7,960</td><td>좌·우 높이 차 143mm는 간판 하단 라인으로 맞춰 정리</td></tr>
+  </tbody></table></div>
+ <p class="note">※ 자동문 개소(1~2곳)와 위치는 영업 동선에 맞춰 함께 정합니다. 제작 전 정밀 실측으로 최종 치수를 확정합니다.<br>※ 공사 금액은 사양이 정해진 뒤 별도 견적서로 정중히 안내드립니다.</p>
+</section>
+
+<section class="s pb" id="schedule">
+ <div class="hd"><span class="no">04</span><h2>진행 일정</h2></div>
+ <p class="sub">공장 제작과 현장 준비를 함께 진행해, 매장 앞에서 작업하는 날을 최소로 줄입니다.</p>
+ <div class="sched">
+  <div class="days">
+   <div class="big">7~10</div><div class="u">일 예상</div>
+   <dl><dt>공장 제작</dt><dd>5~7일</dd><dt>현장 시공</dt><dd>3~4일</dd><dt>기준</dt><dd>사양 확정 후</dd></dl>
+  </div>
+  <ol class="steps">
+   <li><b>사양 확정</b><span>정밀 실측, 전기·건물주·간판 신고 조건 확인, 최종 표기·색상 확정</span></li>
+   <li><b>제작 · 발주</b><span>프레임·마감판·채널문자·유리·자동문 동시 발주</span></li>
+   <li><b>철거 · 보양</b><span>기존 간판·샷시 철거, 보도와 실내 보양</span></li>
+   <li><b>파사드 · 유리</b><span>프레임·마감판·통유리·자동문 시공</span></li>
+   <li><b>간판 · 전기</b><span>채널문자·보조 표기·배선, 야간 점등 시험</span></li>
+   <li><b>마감 · 인계</b><span>코킹·청소·자동문 안전 점검 후 인계</span></li>
+  </ol>
+ </div>
+ <div class="pts">
+  <div><b>영업 배려</b>철거·유리 교체·자동문 설치는 야간이나 휴무일로 맞춰 드릴 수 있습니다.</div>
+  <div><b>건식 공법</b>미리 제작한 프레임과 마감판으로 양생 시간을 줄입니다.</div>
+  <div><b>품질 우선</b>기간을 줄이더라도 품질과 안전은 줄이지 않습니다.</div>
+ </div>
+ <p class="note">※ 건물주 승인, 옥외광고물 신고, 전기 용량 증설, 자재 납기에 따라 일정이 달라질 수 있으며, 확정 일정은 계약 후 공정표로 안내드립니다.</p>
+</section>
+
+<section class="s" id="decide">
+ <div class="hd"><span class="no">05</span><h2>함께 정해 주실 사항</h2></div>
+ <p class="sub">아래 내용만 정해 주시면 바로 제작 단계로 넘어갈 수 있습니다.</p>
+ <div class="chips">
+  <span>최종 상호·전화번호 표기</span><span>간판 색상</span><span>문자 재질</span><span>LED 색온도</span><span>자동문 위치·개소</span><span>유리 시트 문구</span><span>점등 시간</span><span>희망 오픈일</span>
+ </div>
+</section>
+
+<section class="close" id="next">
+ <div class="tx">
+  <div class="kicker">다음 단계</div>
+  <h2>확정 후 제작도면으로<br>정확하게 진행합니다</h2>
+  <ol>
+   <li>정밀 실측 및 전기·신고 조건 확인</li>
+   <li>문자 크기·재질·색상 확정</li>
+   <li>제작도면과 확정 공사 범위 정리</li>
+   <li>발주 및 시공 일정 확정</li>
+  </ol>
+  <div class="promise"><b>계약이 성사되면 상세 자료를 세밀하게 보내 드립니다</b>
+   <p>제작도면, 간판 상세 시안, 항목별 상세 견적, 일자별 공정표까지 꼼꼼히 정리해 전달드립니다.</p></div>
+  <div class="contact">
+   <div class="who">더빌드탑 대표 <b>김종현</b> · 부산 실내외 인테리어 · 리모델링</div>
+   <a class="btn gold" href="tel:01054679349">010-5467-9349 전화</a>
+   <a class="btn" href="sms:01054679349">문자 보내기</a>
+   <a class="btn" href="https://thebuildtop.github.io/">홈페이지</a>
+  </div>
+ </div>
+ <div class="ph"><img src="material.jpg" alt=""></div>
+</section>
 </main>
-<script>{const b=document.getElementById('pr'),m=document.getElementById('msg');b.onclick=()=>{try{window.print()}catch(e){}setTimeout(()=>{m.hidden=false;m.textContent='인쇄 창에서 대상: PDF로 저장, 용지 A4 가로, 배경 그래픽 켜기를 선택해 주세요.'},500)}}</script>
-</body></html>
+<footer>THE BUILD TOP · 더빌드탑 · 010-5467-9349 · thebuildtop.github.io</footer>
+</body>
+</html>
